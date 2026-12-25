@@ -1,16 +1,16 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDownRight, RotateCcw, Sparkles } from 'lucide-react';
 import { HERO_ART } from '../data/portfolio';
 import { useSfx } from '../utils/sfx';
 
 const DRAGGABLE_STICKERS = [
-  { id: 'vibecoder', text: 'VIBECODER', bg: 'bg-[var(--lime)] text-[var(--ink)]', rotate: -8, pos: 'top-8 left-[4%]' },
-  { id: 'filmmaker', text: 'FILMMAKER', bg: 'bg-[var(--coral)] text-white', rotate: 7, pos: 'top-10 right-[5%]' },
-  { id: 'scriptwriter', text: 'SCRIPTWRITER', bg: 'bg-[var(--sun)] text-[var(--ink)]', rotate: -5, pos: 'top-[42%] left-[1%]' },
-  { id: 'handle', text: '@ankitd.yadav', bg: 'bg-[var(--cobalt)] text-white', rotate: 6, pos: 'top-[44%] right-[2%]' },
-  { id: 'fps', text: '24 FPS', bg: 'bg-[var(--mint)] text-[var(--ink)]', rotate: -6, pos: 'bottom-14 left-[7%]' },
-  { id: 'nosleep', text: 'NO SLEEP', bg: 'bg-[var(--grape)] text-white', rotate: 8, pos: 'bottom-16 right-[7%]' },
+  { id: 'vibecoder', text: 'VIBECODER', bg: 'bg-[var(--lime)] text-[var(--ink)]', rotate: -8, pos: 'top-8 left-[3%]' },
+  { id: 'filmmaker', text: 'FILMMAKER', bg: 'bg-[var(--coral)] text-white', rotate: 7, pos: 'top-10 right-[3%]' },
+  { id: 'scriptwriter', text: 'SCRIPTWRITER', bg: 'bg-[var(--sun)] text-[var(--ink)]', rotate: -5, pos: 'top-[220px] left-[2%]' },
+  { id: 'handle', text: '@ankitd.yadav', bg: 'bg-[var(--cobalt)] text-white', rotate: 6, pos: 'top-[230px] right-[2%]' },
+  { id: 'fps', text: '24 FPS', bg: 'bg-[var(--mint)] text-[var(--ink)]', rotate: -6, pos: 'top-[420px] left-[4%]' },
+  { id: 'nosleep', text: 'NO SLEEP', bg: 'bg-[var(--grape)] text-white', rotate: 8, pos: 'top-[430px] right-[4%]' },
 ];
 
 const CONFETTI_PIECES = [
@@ -56,7 +56,25 @@ export function ClapperHero() {
   const [burstKey, setBurstKey] = useState(0);
   const [stickerEpoch, setStickerEpoch] = useState(0);
   const [hasDragged, setHasDragged] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(min-width: 1024px)').matches
+      : false
+  );
   const { play } = useSfx();
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const handleChange = () => {
+      setIsDesktop(mq.matches);
+      setStickerEpoch((prev) => prev + 1);
+      setHasDragged(false);
+    };
+    handleChange();
+    mq.addEventListener?.('change', handleChange);
+    return () => mq.removeEventListener?.('change', handleChange);
+  }, []);
 
   function triggerSpark() {
     setSparks((prev) => prev + 1);
@@ -76,29 +94,36 @@ export function ClapperHero() {
         ref={dragBoundsRef}
         className="relative mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-14 md:py-16"
       >
-        {/* 6 Draggable tossable stickers on desktop */}
-        <div className="hidden lg:block" aria-hidden="true">
-          {DRAGGABLE_STICKERS.map((sticker, idx) => (
-            <motion.div
-              key={`${sticker.id}-${stickerEpoch}`}
-              drag
-              dragConstraints={dragBoundsRef}
-              dragElastic={0.18}
-              onDragStart={() => {
-                setHasDragged(true);
-                play('pop');
-              }}
-              whileDrag={{ scale: 1.14, rotate: 0, zIndex: 40 }}
-              whileHover={{ scale: 1.08 }}
-              initial={{ opacity: 0, scale: 0.65, rotate: sticker.rotate * 1.8 }}
-              animate={{ opacity: 1, scale: 1, rotate: sticker.rotate }}
-              transition={{ type: 'spring', stiffness: 320, damping: 20, delay: 0.08 + idx * 0.05 }}
-              className={`pop-shadow-sm absolute z-20 cursor-grab select-none rounded-full border-[3px] border-[var(--ink)] px-4 py-2 font-display text-sm font-extrabold tracking-wide active:cursor-grabbing ${sticker.bg} ${sticker.pos}`}
-            >
-              {sticker.text}
-            </motion.div>
-          ))}
-        </div>
+        {/* 6 Draggable tossable stickers mounted cleanly on desktop only */}
+        {isDesktop && (
+          <div aria-hidden="true">
+            {DRAGGABLE_STICKERS.map((sticker, idx) => (
+              <motion.div
+                key={`${sticker.id}-${stickerEpoch}`}
+                drag
+                dragConstraints={dragBoundsRef}
+                dragElastic={0.18}
+                onDragStart={() => {
+                  setHasDragged(true);
+                  play('pop');
+                }}
+                whileDrag={{ scale: 1.14, rotate: 0, zIndex: 40 }}
+                whileHover={{ scale: 1.08 }}
+                initial={{ opacity: 0, scale: 0.65, rotate: sticker.rotate * 1.8 }}
+                animate={{ opacity: 1, scale: 1, rotate: sticker.rotate }}
+                transition={{
+                  type: 'spring',
+                  stiffness: 320,
+                  damping: 20,
+                  delay: 0.08 + idx * 0.05,
+                }}
+                className={`pop-shadow-sm absolute z-20 cursor-grab select-none rounded-full border-[3px] border-[var(--ink)] px-4 py-2 font-display text-sm font-extrabold tracking-wide active:cursor-grabbing ${sticker.bg} ${sticker.pos}`}
+              >
+                {sticker.text}
+              </motion.div>
+            ))}
+          </div>
+        )}
 
         {/* Centerpiece bold Neo-Pop hero layout */}
         <div className="relative z-10 mx-auto max-w-4xl text-center">
