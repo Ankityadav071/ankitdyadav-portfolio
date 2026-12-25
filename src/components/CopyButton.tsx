@@ -34,18 +34,18 @@ export function CopyButton({
     }
   }
 
-  const baseTone =
+  const tone =
     variant === 'paper'
-      ? 'border-[#191519]/30 bg-[#191519]/5 text-[#191519] hover:bg-[#191519] hover:text-[#F1EDE4]'
-      : 'border-[var(--rule-strong)] bg-[var(--bay-elevated)] text-[var(--script-paper)] hover:border-[var(--tungsten)] hover:text-[var(--tungsten)]';
+      ? 'text-[var(--ink)] border-b border-[var(--ink)]/35 hover:border-[var(--crimson)] hover:text-[var(--crimson)]'
+      : 'text-[var(--paper)] border-b border-[var(--paper)]/35 hover:border-[var(--crimson)] hover:text-[#F48A81]';
 
   return (
-    <div className={`inline-flex flex-wrap items-center gap-2 ${className}`}>
+    <div className={`inline-flex flex-wrap items-center gap-3 ${className}`}>
       <button
         type="button"
         onClick={handleCopy}
         aria-label={label}
-        className={`inline-flex cursor-pointer items-center gap-2 border px-3 py-1.5 text-xs font-medium transition-colors ${baseTone}`}
+        className={`inline-flex cursor-pointer items-center gap-1.5 pb-0.5 text-xs font-medium transition-colors ${tone}`}
       >
         {status === 'copied' ? (
           <>
@@ -62,8 +62,8 @@ export function CopyButton({
       {status === 'fallback' && (
         <span
           role="status"
-          className={`font-script text-xs ${
-            variant === 'paper' ? 'text-[#8C2020]' : 'text-[var(--tungsten)]'
+          className={`text-xs ${
+            variant === 'paper' ? 'text-[#8C1D15]' : 'text-[#F49A92]'
           }`}
         >
           Copy manually: {value}

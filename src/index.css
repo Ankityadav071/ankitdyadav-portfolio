@@ -1,136 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --celluloid: #110E12;
-  --bay: #1A151B;
-  --bay-elevated: #231C24;
-  --script-paper: #F1EDE4;
-  --script-paper-deep: #E5DFD2;
-  --ink: #191519;
-  --ink-muted: #51484E;
-  --tungsten: #E5A93B;
-  --tungsten-soft: rgba(229, 169, 59, 0.16);
-  --slate-red: #C93B3B;
-  --slate-red-soft: rgba(201, 59, 59, 0.16);
-  --emerald-live: #4BB579;
-  --muted-stock: #A99EA9;
-  --rule: rgba(241, 237, 228, 0.14);
-  --rule-strong: rgba(241, 237, 228, 0.28);
-  --font-display: 'Big Shoulders Display', sans-serif;
-  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --void: #070708;
+  --surface: #0F0F12;
+  --surface-elevated: #17171B;
+  --paper: #F4F1EB;
+  --paper-deep: #EAE5DB;
+  --ink: #121110;
+  --ink-soft: #54504A;
+  --crimson: #D42B1E;
+  --crimson-soft: rgba(212, 43, 30, 0.14);
+  --silver: #B8B3AA;
+  --emerald-live: #68C890;
+  --hairline: rgba(244, 241, 235, 0.14);
+  --hairline-strong: rgba(244, 241, 235, 0.28);
+  --hairline-dark: rgba(18, 17, 16, 0.14);
+  --hairline-dark-strong: rgba(18, 17, 16, 0.3);
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-script: 'Courier Prime', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
   html {
-    background-color: var(--celluloid);
-    color: var(--script-paper);
-    font-family: var(--font-body);
+    background-color: var(--void);
+    color: var(--paper);
+    font-family: var(--font-sans);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: rgba(244, 241, 235, 0.22) var(--void);
+    scrollbar-width: thin;
   }
 
   body {
-    background-color: var(--celluloid);
-    color: var(--script-paper);
+    background-color: var(--void);
+    color: var(--paper);
     overflow-x: hidden;
     min-height: 100vh;
   }
 
   ::selection {
-    background-color: var(--tungsten);
-    color: var(--ink);
+    background-color: var(--crimson);
+    color: var(--paper);
   }
 
   :focus-visible {
-    outline: 2px solid var(--tungsten);
-    outline-offset: 3px;
+    outline: 1.5px solid var(--crimson);
+    outline-offset: 4px;
   }
 }
 
-.font-display {
-  font-family: var(--font-display);
+.font-serif-display {
+  font-family: var(--font-serif);
 }
 
 .font-body {
-  font-family: var(--font-body);
+  font-family: var(--font-sans);
 }
 
 .font-script {
   font-family: var(--font-script);
 }
 
-/* Subtle non-blocking archival film grain overlay */
+/* Ultra-subtle organic 35mm film grain */
 .film-grain {
   position: fixed;
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.038;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   background-repeat: repeat;
-  background-size: 220px 220px;
+  background-size: 240px 240px;
 }
 
-/* Diagonal clapperboard stripes */
-.clapper-stripes {
-  background: repeating-linear-gradient(
-    -52deg,
-    #F1EDE4 0px,
-    #F1EDE4 22px,
-    #110E12 22px,
-    #110E12 44px
-  );
+/* Soft slow theatrical Ken Burns drift on hero still */
+@keyframes cinema-drift {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-0.6%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
 }
 
-/* 35mm sprocket perforation track */
-.sprocket-strip {
-  background-image: repeating-linear-gradient(
-    to right,
-    transparent 0px,
-    transparent 10px,
-    rgba(241, 237, 228, 0.22) 10px,
-    rgba(241, 237, 228, 0.22) 22px,
-    transparent 22px,
-    transparent 34px
-  );
-  background-size: 34px 10px;
-  background-repeat: repeat-x;
-  background-position: center;
-  height: 10px;
+.hero-drift {
+  animation: cinema-drift 28s ease-in-out infinite;
 }
 
-/* Tactile screenplay paper with faint vertical binding margin */
-.script-sheet {
-  background-color: var(--script-paper);
-  color: var(--ink);
-  background-image:
-    radial-gradient(rgba(25, 21, 25, 0.045) 1px, transparent 0),
-    linear-gradient(to bottom, transparent 0%, rgba(25, 21, 25, 0.015) 100%);
-  background-size: 18px 18px, 100% 100%;
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.42),
-    inset 0 0 0 1px rgba(25, 21, 25, 0.09);
-}
-
-/* Subtle civil engineering blueprint grid on paper */
-.blueprint-grid {
-  background-image:
-    linear-gradient(to right, rgba(25, 21, 25, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(25, 21, 25, 0.055) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-/* Dark edit-bay console grid */
-.bay-grid {
-  background-image:
-    linear-gradient(to right, rgba(241, 237, 228, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(241, 237, 228, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-/* Kinetic marquee for @ankitd.yadav strip */
+/* Smooth kinetic marquee for Edit Bay */
 @keyframes reel-marquee {
   from {
     transform: translateX(0);
@@ -143,32 +105,33 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: reel-marquee 26s linear infinite;
+  animation: reel-marquee 30s linear infinite;
 }
 
 .marquee-paused {
   animation-play-state: paused;
 }
 
-/* Playhead sweep animation for abstract NLE timeline */
-@keyframes playhead-sweep {
+/* Razor-thin playhead sweep */
+@keyframes scrubber-sweep {
   0% {
-    left: 2%;
+    left: 0%;
   }
   100% {
-    left: 96%;
+    left: 100%;
   }
 }
 
-.playhead-active {
-  animation: playhead-sweep 7.5s linear infinite;
+.scrubber-active {
+  animation: scrubber-sweep 8s linear infinite;
 }
 
-.playhead-paused {
+.scrubber-paused {
   animation-play-state: paused;
 }
 
-@keyframes rec-pulse {
+/* Subtle tally light pulse */
+@keyframes tally-pulse {
   0%, 100% {
     opacity: 1;
   }
@@ -177,8 +140,8 @@
   }
 }
 
-.rec-dot {
-  animation: rec-pulse 1.8s ease-in-out infinite;
+.tally-dot {
+  animation: tally-pulse 2.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -186,25 +149,26 @@
     scroll-behavior: auto;
   }
 
+  .hero-drift,
   .marquee-track,
-  .playhead-active,
-  .rec-dot {
+  .scrubber-active,
+  .tally-dot {
     animation: none !important;
   }
 }
 
-/* Clean PII-free redacted CV print stylesheet */
+/* Crisp Swiss-editorial print stylesheet for redacted CV */
 @media print {
   @page {
     size: A4;
-    margin: 14mm;
+    margin: 15mm;
   }
 
   html,
   body {
     background: #ffffff !important;
-    color: #111111 !important;
-    font-size: 10.5pt;
+    color: #121110 !important;
+    font-size: 10pt;
   }
 
   .film-grain,
@@ -212,19 +176,15 @@
     display: none !important;
   }
 
-  .print-cv-sheet {
-    background: #ffffff !important;
-    background-image: none !important;
-    box-shadow: none !important;
-    color: #111111 !important;
-    padding: 0 !important;
-    border: 1px solid #d4d4d4 !important;
-    break-inside: avoid;
-  }
-
   .print-cv-root {
+    background: #ffffff !important;
+    color: #121110 !important;
     padding: 0 !important;
     margin: 0 !important;
+  }
+
+  .print-cv-inner {
+    padding: 0 !important;
     max-width: 100% !important;
   }
 }

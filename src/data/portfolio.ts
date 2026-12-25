@@ -1,3 +1,13 @@
+import heroCinemaImg from '../assets/hero-cinema.jpg';
+import posterRavenImg from '../assets/poster-raven.jpg';
+import posterReviewmyxImg from '../assets/poster-reviewmyx.jpg';
+import posterScriptshowImg from '../assets/poster-scriptshow.jpg';
+import posterDrishyaImg from '../assets/poster-drishya.jpg';
+import posterVaultImg from '../assets/poster-vault.jpg';
+import posterCkpImg from '../assets/poster-ckp.jpg';
+import crystalVerseImg from '../assets/crystal-verse.jpg';
+import zombieverseImg from '../assets/zombieverse.jpg';
+
 export type ProjectStatus = 'live' | 'in-progress' | 'vault' | 'archived';
 
 export type ProjectRepo =
@@ -15,7 +25,6 @@ export type ProjectRepo =
 
 export interface Project {
   id: string;
-  reelCode: string;
   title: string;
   nativeTitle?: string;
   tagline: string;
@@ -30,16 +39,18 @@ export interface Project {
   highlights: string[];
   liveUrl?: string;
   liveLabel?: string;
+  posterImage: string;
+  posterAlt: string;
   repo: ProjectRepo;
-  posterAccent: 'tungsten' | 'crimson' | 'silver' | 'emerald';
 }
 
 export interface DraftUniverse {
   id: string;
-  draftLabel: string;
   title: string;
   role: string;
   stage: string;
+  stillImage: string;
+  stillAlt: string;
   slugline: string;
   actionLines: string[];
   noteTitle: string;
@@ -71,14 +82,18 @@ export interface SocialLink {
   url: string;
 }
 
+export const HERO_ART = {
+  image: heroCinemaImg,
+  alt: 'Atmospheric 35mm cinema projection booth beam cutting through dust-filled darkness',
+};
+
 export const PROJECTS: Project[] = [
   {
     id: 'raven-app',
-    reelCode: 'SLATE 01',
     title: 'Raven App',
     tagline: 'A focused scriptwriting and bookwriting companion built for cinema writers and beginners.',
     status: 'live',
-    statusLabel: 'Now Screening · v1.5.0-BETA',
+    statusLabel: 'Live · v1.5.0-BETA',
     year: '2026',
     platform: 'Web & Android',
     language: 'HTML · TypeScript',
@@ -94,21 +109,21 @@ export const PROJECTS: Project[] = [
     ],
     liveUrl: 'https://ravensc.indevs.in/',
     liveLabel: 'Launch Raven App',
+    posterImage: posterRavenImg,
+    posterAlt: 'Vintage matte-black typewriter with ivory page and dark raven feather in moonlight',
     repo: {
       name: 'Raven-App',
       owner: 'Ankityadav071',
       visibility: 'public',
       url: 'https://github.com/Ankityadav071/Raven-App',
     },
-    posterAccent: 'tungsten',
   },
   {
     id: 'reviewmyx',
-    reelCode: 'SLATE 02',
     title: 'ReviewMyX',
-    tagline: '“In love of You” — a live web project deployed on Vercel.',
+    tagline: '“In love of You” — a live web experience deployed on Vercel.',
     status: 'live',
-    statusLabel: 'Now Screening · Live',
+    statusLabel: 'Live',
     year: '2026',
     platform: 'Web App',
     language: 'HTML · Web',
@@ -122,20 +137,20 @@ export const PROJECTS: Project[] = [
     ],
     liveUrl: 'https://reviewmyx.vercel.app/',
     liveLabel: 'Open ReviewMyX',
+    posterImage: posterReviewmyxImg,
+    posterAlt: 'Rain-streaked midnight window glowing with vermilion and blue city bokeh',
     repo: {
       name: 'ReviewMyX',
       owner: 'Ankityadav071',
       visibility: 'private',
     },
-    posterAccent: 'silver',
   },
   {
     id: 'scriptshow',
-    reelCode: 'SLATE 03',
     title: 'ScriptShow',
     tagline: 'A new-age script showcasing platform built for presenting written works.',
     status: 'live',
-    statusLabel: 'Now Screening · Live',
+    statusLabel: 'Live',
     year: '2026',
     platform: 'Web Platform',
     language: 'JavaScript',
@@ -149,21 +164,21 @@ export const PROJECTS: Project[] = [
     ],
     liveUrl: 'https://scriptshow.qzz.io/',
     liveLabel: 'Visit ScriptShow',
+    posterImage: posterScriptshowImg,
+    posterAlt: 'Bound screenplay resting inside a stark circular spotlight on a black stage floor',
     repo: {
       name: 'scriptshow',
       owner: 'Ankityadav071',
       visibility: 'private',
     },
-    posterAccent: 'tungsten',
   },
   {
     id: 'drishya',
-    reelCode: 'SLATE 04',
     title: 'Drishya',
     nativeTitle: 'दृश्य',
     tagline: 'Movie tracking and review app currently in active production.',
     status: 'in-progress',
-    statusLabel: 'In Production · WIP',
+    statusLabel: 'In Production',
     year: '2026',
     platform: 'Android',
     language: 'Kotlin',
@@ -175,20 +190,20 @@ export const PROJECTS: Project[] = [
       'Designed around film tracking and personal reviews',
       'Currently in active development (private repository)',
     ],
+    posterImage: posterDrishyaImg,
+    posterAlt: 'Translucent crimson 35mm film strip curling across dark obsidian glass',
     repo: {
       name: 'drishya',
       owner: 'Ankityadav071',
       visibility: 'private',
     },
-    posterAccent: 'emerald',
   },
   {
     id: 'album-vault',
-    reelCode: 'SLATE 05',
     title: 'Album Vault',
     tagline: 'Offline-only encrypted Android photo & video album vault with zero internet permission.',
     status: 'vault',
-    statusLabel: 'Encrypted Vault · Offline',
+    statusLabel: 'Encrypted Vault',
     year: '2026',
     platform: 'Android',
     language: 'Kotlin',
@@ -200,16 +215,16 @@ export const PROJECTS: Project[] = [
       'Encrypted local storage for photo and video albums',
       'Native Android Kotlin project (private repository)',
     ],
+    posterImage: posterVaultImg,
+    posterAlt: 'Brushed dark titanium vault lock dial illuminated by silver rim light',
     repo: {
       name: 'album-vault',
       owner: 'Ankityadav071',
       visibility: 'private',
     },
-    posterAccent: 'silver',
   },
   {
     id: 'cinema-ki-pathshala',
-    reelCode: 'SLATE 06',
     title: 'Cinema Ki Pathshala',
     nativeTitle: 'सिनेमा की पाठशाला',
     tagline: 'A free filmmaking learning archive — deployed, now defunct / archived.',
@@ -230,47 +245,50 @@ export const PROJECTS: Project[] = [
     ],
     liveUrl: 'https://cinemakipathsala.indevs.in/',
     liveLabel: 'Open Defunct Archive',
+    posterImage: posterCkpImg,
+    posterAlt: 'Empty vintage cinema hall with burgundy velvet seats and a lone film canister in a beam of light',
     repo: {
       name: 'Cinemakipathsala',
       owner: 'Ankityadav071',
       visibility: 'private',
     },
-    posterAccent: 'crimson',
   },
 ];
 
 export const DRAFT_UNIVERSES: DraftUniverse[] = [
   {
     id: 'crystal-verse',
-    draftLabel: 'DRAFT DOSSIER // 01',
     title: 'Crystal Verse',
     role: 'Co-writer · Draft Universe',
-    stage: 'In Development — Writers’ Room',
+    stage: 'In Development',
+    stillImage: crystalVerseImg,
+    stillAlt: 'Raw quartz crystal splitting a beam of light beside an open cream linen notebook on dark slate',
     slugline: 'INT. WRITERS’ ROOM — LATE NIGHT',
     actionLines: [
       'An original shared universe currently taking shape across draft pages, world notes, and character sheets.',
       'No early spoilers leave the desk yet — just structure, atmosphere, and long nights refining how every scene earns its cut.',
     ],
-    noteTitle: 'Co-Writer’s Margin Note',
+    noteTitle: 'Margin Note',
     noteBody:
       'Co-written draft universe under active creative iteration. Logline and full synopsis will drop once the draft locks.',
-    tags: ['Original Universe', 'Co-Writer', 'Worldbuilding', 'Draft Stage'],
+    tags: ['Original Universe', 'Co-Writer', 'Worldbuilding'],
   },
   {
     id: 'zombieverse',
-    draftLabel: 'DRAFT DOSSIER // 02',
     title: 'Zombieverse',
     role: 'Co-writer · Draft Universe',
-    stage: 'In Development — Writers’ Room',
+    stage: 'In Development',
+    stillImage: zombieverseImg,
+    stillAlt: 'Empty misty highway overpass fading into dusk fog with a single glowing crimson signal light',
     slugline: 'EXT. OPEN DRAFT — DUSK',
     actionLines: [
       'A second co-written universe exploring tension, pacing, and ensemble storytelling inside a survival canvas.',
       'Kept under wraps while story beats, arcs, and revisions continue moving from rough draft to final shooting script.',
     ],
-    noteTitle: 'Co-Writer’s Margin Note',
+    noteTitle: 'Margin Note',
     noteBody:
       'Co-written draft universe currently in development. Story details stay locked inside the writers’ room until ready for release.',
-    tags: ['Shared Universe', 'Co-Writer', 'Screenplay Craft', 'Draft Stage'],
+    tags: ['Shared Universe', 'Co-Writer', 'Screenplay Craft'],
   },
 ];
 
@@ -293,50 +311,27 @@ export const CINEPHILE_LINKS: CinephileLink[] = [
 ];
 
 export const INTERESTS = [
-  { label: 'Cinema & Film Analysis', note: 'Always studying framing, pacing, and how scenes land.' },
+  { label: 'Cinema & Film Analysis', note: 'Studying framing, pacing, and how a scene earns its silence.' },
   { label: 'Music', note: 'Soundtracks, playlists, and late-night headphones while drafting.' },
-  { label: 'Screenwriting', note: 'Co-writing draft universes and shaping story beats.' },
-  { label: 'Vibecoding', note: 'Turning creative ideas straight into live web and Android apps.' },
+  { label: 'Screenwriting', note: 'Co-writing draft universes and tightening every beat.' },
+  { label: 'Vibecoding', note: 'Turning restless ideas directly into live web and Android apps.' },
   { label: 'Meme & Video Editing', note: 'Timing cuts, rhythm, and internet humor for @ankitd.yadav.' },
-  { label: 'Civil Engineering Craft', note: 'Precision, blueprints, and AutoCAD grounding the creative chaos.' },
+  { label: 'Civil Engineering Craft', note: 'Precision, blueprints, and AutoCAD grounding the creative work.' },
 ];
 
 export const EDIT_BAY = {
   handle: '@ankitd.yadav',
   url: 'https://instagram.com/ankitd.yadav',
-  headline: 'Meme Edits & Visual Timing',
   description:
-    'Where cinema obsession meets internet chaos. Short-form cuts, meme edits, rhythm experiments, and everything that keeps the editing instincts sharp between bigger projects.',
-  tracks: [
-    {
-      name: 'V1 // PICTURE CUT',
-      clips: [
-        { label: 'HOOK', width: '16%', tone: 'tungsten' },
-        { label: 'REACTION', width: '24%', tone: 'paper' },
-        { label: 'SMASH CUT', width: '14%', tone: 'crimson' },
-        { label: 'CALLBACK', width: '28%', tone: 'paper' },
-        { label: 'OUTRO', width: '14%', tone: 'tungsten' },
-      ],
-    },
-    {
-      name: 'A1 // BEAT & DIALOGUE',
-      clips: [
-        { label: 'INTRO DROP', width: '22%', tone: 'muted' },
-        { label: 'SILENCE', width: '10%', tone: 'gap' },
-        { label: 'PUNCHLINE', width: '32%', tone: 'tungsten' },
-        { label: 'BGM SWELL', width: '32%', tone: 'muted' },
-      ],
-    },
-    {
-      name: 'T1 // SUBTITLES & SFX',
-      clips: [
-        { label: 'CAPTION POP', width: '19%', tone: 'paper' },
-        { label: 'WHOOSH', width: '11%', tone: 'crimson' },
-        { label: 'FRAME FREEZE', width: '20%', tone: 'paper' },
-        { label: 'CREDITS', width: '18%', tone: 'muted' },
-      ],
-    },
-  ] as const,
+    'Where cinema obsession meets internet chaos. Short-form meme edits, sharp cut timing, and playful rhythm experiments between bigger film and code projects.',
+  markers: [
+    { tc: '00:00', label: 'Cold Open' },
+    { tc: '00:04', label: 'Hook Cut' },
+    { tc: '00:09', label: 'Silence Beat' },
+    { tc: '00:14', label: 'Punchline' },
+    { tc: '00:21', label: 'Callback' },
+    { tc: '00:28', label: 'Fade Out' },
+  ],
 };
 
 export const CV_PROFILE = {

@@ -36,132 +36,136 @@ export function ProductionSlateModal({ project, onClose }: ProductionSlateModalP
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6"
+      className="fixed inset-0 z-50 flex justify-end"
       role="dialog"
       aria-modal="true"
       aria-labelledby="slate-modal-title"
     >
-      {/* Clickable backdrop */}
+      {/* Clickable blurred obsidian backdrop */}
       <motion.div
         data-testid="modal-backdrop"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
-        className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/75 backdrop-blur-sm"
       />
 
-      {/* Production Slate Panel */}
+      {/* Full-height right-edge editorial dossier drawer */}
       <motion.div
-        initial={{ opacity: 0, y: 28, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 20, scale: 0.98 }}
-        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto border border-[var(--rule-strong)] bg-[var(--bay)] shadow-2xl"
+        initial={{ x: '100%' }}
+        animate={{ x: 0 }}
+        exit={{ x: '100%' }}
+        transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-[var(--hairline)] bg-[var(--surface)]"
       >
-        <div className="clapper-stripes h-4 w-full" aria-hidden="true" />
+        {/* Top artwork plate */}
+        <div className="relative h-64 w-full shrink-0 overflow-hidden bg-[var(--void)] sm:h-72">
+          <img
+            src={project.posterImage}
+            alt={project.posterAlt}
+            className="h-full w-full object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(to top, rgba(15,15,18,1) 0%, rgba(15,15,18,0.3) 55%, rgba(15,15,18,0.45) 100%)',
+            }}
+          />
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close production dossier"
+            className="absolute top-5 right-5 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-black/55 text-[var(--paper)] backdrop-blur-sm transition-colors hover:bg-[var(--crimson)]"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
 
-        <div className="p-6 sm:p-8">
-          <div className="flex items-start justify-between gap-4 border-b border-[var(--rule)] pb-5">
-            <div>
-              <div className="flex flex-wrap items-center gap-3 font-script text-xs text-[var(--tungsten)]">
-                <span>{project.reelCode}</span>
-                <span className="text-[var(--muted-stock)]">/</span>
-                <span className="text-[var(--muted-stock)]">{project.year}</span>
-                <span className="text-[var(--muted-stock)]">/</span>
-                <span className="text-[var(--muted-stock)]">{project.platform}</span>
-              </div>
-              <h3
-                id="slate-modal-title"
-                className="font-display mt-2 text-4xl leading-none font-black text-[var(--script-paper)] uppercase sm:text-5xl"
-              >
-                {project.title}
-                {project.nativeTitle && (
-                  <span className="ml-3 text-2xl font-bold text-[var(--muted-stock)] normal-case sm:text-3xl">
-                    {project.nativeTitle}
-                  </span>
-                )}
-              </h3>
-            </div>
-
-            <button
-              ref={closeButtonRef}
-              type="button"
-              onClick={onClose}
-              aria-label="Close production slate"
-              className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-[var(--rule-strong)] text-[var(--script-paper)] transition-colors hover:border-[var(--tungsten)] hover:text-[var(--tungsten)]"
+          <div className="absolute right-7 bottom-5 left-7">
+            <h3
+              id="slate-modal-title"
+              className="font-serif-display text-4xl leading-[0.94] font-light text-[var(--paper)] sm:text-5xl"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
-            </button>
+              {project.title}
+              {project.nativeTitle && (
+                <span className="ml-3 font-sans text-xl font-normal text-[var(--silver)]">
+                  {project.nativeTitle}
+                </span>
+              )}
+            </h3>
           </div>
+        </div>
 
-          {/* Honest archived/defunct disclaimer */}
+        {/* Drawer body */}
+        <div className="flex flex-1 flex-col p-7 sm:p-9">
           {isArchived && project.statusNote && (
-            <div className="mt-5 flex items-start gap-3 border border-[var(--slate-red)]/60 bg-[var(--slate-red-soft)] p-4 text-sm text-[var(--script-paper)]">
+            <div className="mb-6 flex items-start gap-3 border-b border-[var(--crimson)]/50 bg-[var(--crimson-soft)] p-4 text-sm text-[var(--paper)]">
               <AlertTriangle
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#F28282]"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#F48A81]"
                 aria-hidden="true"
               />
               <p className="leading-relaxed">{project.statusNote}</p>
             </div>
           )}
 
-          <p className="mt-5 text-base leading-relaxed text-[var(--script-paper)]/90">
+          <p className="text-base leading-relaxed font-light text-[var(--paper)]/90">
             {project.synopsis}
           </p>
 
-          {/* Meta grid */}
-          <dl className="mt-6 grid grid-cols-1 gap-4 border-y border-[var(--rule)] py-4 sm:grid-cols-3">
+          {/* Clean single-axis hairline metadata */}
+          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-y border-[var(--hairline)] py-6 sm:grid-cols-3">
             <div>
-              <dt className="font-script text-[11px] text-[var(--muted-stock)]">STATUS</dt>
-              <dd className="mt-1 text-sm font-medium text-[var(--script-paper)]">
+              <dt className="text-xs text-[var(--silver)]">Status</dt>
+              <dd className="mt-1 text-sm font-medium text-[var(--paper)]">
                 {project.statusLabel}
               </dd>
             </div>
             <div>
-              <dt className="font-script text-[11px] text-[var(--muted-stock)]">ROLE</dt>
-              <dd className="mt-1 text-sm font-medium text-[var(--script-paper)]">
+              <dt className="text-xs text-[var(--silver)]">Role</dt>
+              <dd className="mt-1 text-sm font-medium text-[var(--paper)]">
                 {project.role}
               </dd>
             </div>
             <div>
-              <dt className="font-script text-[11px] text-[var(--muted-stock)]">STACK</dt>
-              <dd className="mt-1 text-sm font-medium text-[var(--script-paper)]">
+              <dt className="text-xs text-[var(--silver)]">Stack</dt>
+              <dd className="mt-1 text-sm font-medium text-[var(--paper)]">
                 {project.language}
               </dd>
             </div>
           </dl>
 
           {/* Highlights */}
-          <div className="mt-6">
-            <h4 className="font-script text-xs text-[var(--tungsten)]">
-              PRODUCTION NOTES
+          <div className="mt-8">
+            <h4 className="font-serif-display text-2xl font-normal text-[var(--paper)] italic">
+              Highlights
             </h4>
-            <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--script-paper)]/85">
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--silver)]">
               {project.highlights.map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 h-1.5 w-1.5 shrink-0 bg-[var(--tungsten)]"
-                  />
-                  <span>{item}</span>
+                <li
+                  key={item}
+                  className="border-b border-[var(--hairline)] pb-3 last:border-b-0"
+                >
+                  {item}
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Actions: Live URL + strictly enforced Public vs Private Repo rendering */}
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--rule)] pt-5">
-            <div className="flex flex-wrap items-center gap-3">
+          {/* Actions: Live URL + strict non-clickable Private Repo badge */}
+          <div className="mt-auto pt-9">
+            <div className="flex flex-col gap-4 border-t border-[var(--hairline)] pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold transition-colors ${
+                  className={`inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium transition-colors ${
                     isArchived
-                      ? 'border border-[var(--slate-red)] text-[#F6B2B2] hover:bg-[var(--slate-red)] hover:text-white'
-                      : 'bg-[var(--tungsten)] text-[var(--ink)] hover:bg-[#f0b951]'
+                      ? 'border border-[var(--crimson)] text-[#F6A199] hover:bg-[var(--crimson)] hover:text-white'
+                      : 'bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--crimson)] hover:text-[var(--paper)]'
                   }`}
                 >
                   {project.liveLabel ?? 'Open Live App'}
@@ -174,9 +178,9 @@ export function ProductionSlateModal({ project, onClose }: ProductionSlateModalP
                   href={project.repo.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-[var(--rule-strong)] px-4 py-2.5 font-script text-xs text-[var(--script-paper)] transition-colors hover:border-[var(--tungsten)] hover:text-[var(--tungsten)]"
+                  className="inline-flex items-center gap-2 border-b border-[var(--emerald-live)]/60 pb-1 text-xs font-medium text-[#9EE3B8] transition-colors hover:border-[var(--emerald-live)]"
                 >
-                  <ShieldCheck className="h-3.5 w-3.5 text-[var(--emerald-live)]" aria-hidden="true" />
+                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
                     {project.repo.owner}/{project.repo.name}
                   </span>
@@ -184,16 +188,14 @@ export function ProductionSlateModal({ project, onClose }: ProductionSlateModalP
                 </a>
               ) : (
                 <span
-                  className="inline-flex cursor-default select-text items-center gap-2 border border-[var(--rule)] bg-[var(--celluloid)] px-3.5 py-2.5 font-script text-xs text-[var(--muted-stock)]"
-                  title="Private repository — not publicly linkable"
+                  className="inline-flex cursor-default select-text items-center gap-2 text-xs text-[var(--silver)]"
+                  title="Private repository — listed for reference only"
                 >
                   <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
                     {project.repo.owner}/{project.repo.name}
                   </span>
-                  <span className="border-l border-[var(--rule)] pl-2 text-[var(--script-paper)]/75">
-                    Private Repo
-                  </span>
+                  <span className="opacity-70">· Private Repo</span>
                 </span>
               )}
             </div>
