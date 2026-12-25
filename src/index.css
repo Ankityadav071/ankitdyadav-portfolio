@@ -204,18 +204,22 @@
   }
 }
 
-/* Clean crisp A4 print stylesheet for redacted CV */
+/* Executive single-page A4 print stylesheet for redacted CV */
 @media print {
   @page {
-    size: A4;
-    margin: 14mm;
+    size: A4 portrait;
+    margin: 12mm 13mm;
   }
 
   html,
   body {
     background: #ffffff !important;
     color: #111111 !important;
-    font-size: 10pt;
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    font-size: 9pt !important;
+    line-height: 1.38 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .no-print {
@@ -226,13 +230,182 @@
     background: #ffffff !important;
     background-image: none !important;
     padding: 0 !important;
+    margin: 0 !important;
   }
 
-  .print-cv-sheet {
-    box-shadow: none !important;
-    border: 1.5px solid #111111 !important;
+  .print-resume {
+    display: block !important;
+    width: 100% !important;
+    color: #111111 !important;
     background: #ffffff !important;
-    border-radius: 0 !important;
-    padding: 18px !important;
+  }
+
+  .print-resume-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-end !important;
+    gap: 16px !important;
+    border-bottom: 2px solid #111111 !important;
+    padding-bottom: 10px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .print-resume-header h1 {
+    font-family: 'Bricolage Grotesque', Arial, sans-serif !important;
+    font-size: 24pt !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    letter-spacing: -0.02em !important;
+    margin: 0 !important;
+    color: #111111 !important;
+  }
+
+  .print-resume-subtitle {
+    margin-top: 4px !important;
+    font-size: 8.8pt !important;
+    font-weight: 600 !important;
+    color: #3f3f46 !important;
+  }
+
+  .print-resume-contact {
+    text-align: right !important;
+    font-size: 8pt !important;
+    line-height: 1.45 !important;
+    color: #27272a !important;
+    white-space: nowrap !important;
+  }
+
+  .print-resume-summary {
+    margin-bottom: 13px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid #d4d4d8 !important;
+  }
+
+  .print-resume-summary p {
+    font-size: 8.8pt !important;
+    color: #27272a !important;
+    margin: 3px 0 0 !important;
+  }
+
+  .print-resume-grid {
+    display: grid !important;
+    grid-template-columns: 1.45fr 0.95fr !important;
+    gap: 18px !important;
+    align-items: start !important;
+  }
+
+  .print-resume-side {
+    border-left: 1px solid #d4d4d8 !important;
+    padding-left: 14px !important;
+  }
+
+  .print-resume-block {
+    margin-bottom: 12px !important;
+    break-inside: avoid !important;
+  }
+
+  .print-resume h2 {
+    font-family: 'Bricolage Grotesque', Arial, sans-serif !important;
+    font-size: 8.5pt !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    color: #111111 !important;
+    border-bottom: 1px solid #111111 !important;
+    padding-bottom: 2px !important;
+    margin: 0 0 6px !important;
+  }
+
+  .print-resume-list,
+  .print-resume-bullets {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-resume-bullets li {
+    position: relative !important;
+    padding-left: 10px !important;
+    margin-bottom: 3.5px !important;
+    font-size: 8.4pt !important;
+    color: #18181b !important;
+  }
+
+  .print-resume-bullets li::before {
+    content: '▪' !important;
+    position: absolute !important;
+    left: 0 !important;
+    color: #111111 !important;
+    font-size: 7pt !important;
+    top: 1px !important;
+  }
+
+  .print-resume-edu-item,
+  .print-resume-proj-item {
+    margin-bottom: 7.5px !important;
+    break-inside: avoid !important;
+  }
+
+  .print-resume-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: baseline !important;
+    gap: 8px !important;
+    font-size: 8.6pt !important;
+    color: #111111 !important;
+  }
+
+  .print-resume-date {
+    font-size: 7.6pt !important;
+    font-weight: 600 !important;
+    color: #52525b !important;
+    white-space: nowrap !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  .print-resume-muted {
+    font-size: 8pt !important;
+    color: #3f3f46 !important;
+    margin-top: 1px !important;
+  }
+
+  .print-resume-desc {
+    font-size: 7.9pt !important;
+    color: #27272a !important;
+    margin-top: 1.5px !important;
+  }
+
+  .print-resume-score {
+    font-size: 7.8pt !important;
+    font-weight: 700 !important;
+    color: #111111 !important;
+    margin-top: 1px !important;
+  }
+
+  .print-resume-tag {
+    font-size: 7.6pt !important;
+    font-weight: 500 !important;
+    color: #52525b !important;
+  }
+
+  .print-resume-meta {
+    font-size: 7.5pt !important;
+    color: #2558FF !important;
+    margin-top: 1px !important;
+  }
+
+  .print-resume-plain {
+    font-size: 8.5pt !important;
+    font-weight: 600 !important;
+    color: #18181b !important;
+  }
+
+  .print-resume-footer {
+    margin-top: 12px !important;
+    padding-top: 6px !important;
+    border-top: 1px solid #d4d4d8 !important;
+    font-size: 7.4pt !important;
+    color: #52525b !important;
+    text-align: center !important;
   }
 }

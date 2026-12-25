@@ -105,11 +105,11 @@ describe('Interactive Neo-Pop upgrades', () => {
     await user.click(screen.getByRole('button', { name: /stop jam/i }));
   });
 
-  it('renders live Hapur clock and switches interactive genres and artist notes', async () => {
+  it('omits the Hero IST clock and switches interactive genres and artist notes', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    expect(screen.getByText(/Hapur ·/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Hapur ·/i)).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Thriller' }));
     expect(await screen.findByText(/Tight pacing, twists, and zero wasted scenes/i)).toBeInTheDocument();

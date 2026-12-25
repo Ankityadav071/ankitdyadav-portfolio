@@ -3,7 +3,6 @@ import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowDownRight, RotateCcw, Sparkles } from 'lucide-react';
 import { HERO_ART } from '../data/portfolio';
 import { useSfx } from '../utils/sfx';
-import { LiveClock } from './LiveClock';
 
 const DRAGGABLE_STICKERS = [
   { id: 'vibecoder', text: 'VIBECODER', bg: 'bg-[var(--lime)] text-[var(--ink)]', rotate: -8, pos: 'top-6 left-[3%]' },
@@ -141,8 +140,8 @@ export function ClapperHero() {
 
         {/* Centerpiece bold Neo-Pop hero layout */}
         <div className="relative z-10 mx-auto max-w-4xl text-center">
-          {/* Live "Now Building" badge + Live Hapur Clock + sticker hint */}
-          <div className="mb-5 flex flex-wrap items-center justify-center gap-2.5">
+          {/* Live "Now Building" badge + sticker hint */}
+          <div className="mb-5 flex flex-wrap items-center justify-center gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--ink)] bg-[var(--mint)] px-3.5 py-1 text-xs font-extrabold text-[var(--ink)] pop-shadow-sm">
               <span
                 aria-hidden="true"
@@ -150,7 +149,6 @@ export function ClapperHero() {
               />
               Currently building Drishya (Kotlin)
             </span>
-            <LiveClock />
             <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[var(--ink)] bg-[var(--sun)] px-3.5 py-1 font-hand text-lg font-bold text-[var(--ink)] pop-shadow-sm -rotate-1">
               <span>grab &amp; toss the stickers</span>
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />

@@ -1,8 +1,10 @@
 import { Mail, MapPin, Printer } from 'lucide-react';
 import {
   CV_PROFILE,
+  DRAFT_UNIVERSES,
   EDUCATION,
   LANGUAGES,
+  PROJECTS,
   SKILLS,
   SOCIALS,
 } from '../data/portfolio';
@@ -27,8 +29,9 @@ export function EndCreditsCV() {
         id="end-credits"
         className="print-cv-root dot-paper py-20 text-[var(--ink)] md:py-28"
       >
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="no-print mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        {/* On-screen Neo-Pop Zine CV */}
+        <div className="no-print mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
               <span className="inline-block rotate-1 rounded-full border-2 border-[var(--ink)] bg-[var(--mint)] px-4 py-1 font-hand text-xl font-bold pop-shadow-sm">
                 the serious-ish part
@@ -48,7 +51,7 @@ export function EndCreditsCV() {
             </button>
           </div>
 
-          <div className="print-cv-sheet pop-shadow-lg rounded-3xl border-[3px] border-[var(--ink)] bg-white p-6 sm:p-10 md:p-12">
+          <div className="pop-shadow-lg rounded-3xl border-[3px] border-[var(--ink)] bg-white p-6 sm:p-10 md:p-12">
             <div className="flex flex-col justify-between gap-6 border-b-[3px] border-[var(--ink)] pb-8 md:flex-row md:items-end">
               <div>
                 <h3 className="font-display text-5xl leading-[0.9] font-extrabold sm:text-6xl">
@@ -76,7 +79,6 @@ export function EndCreditsCV() {
                     value={CV_PROFILE.email}
                     label="Copy email"
                     variant="paper"
-                    className="no-print"
                   />
                 </div>
               </div>
@@ -175,6 +177,131 @@ export function EndCreditsCV() {
             </div>
           </div>
         </div>
+
+        {/* Dedicated executive single-page A4 print resume (hidden on screen) */}
+        <article className="print-resume hidden" aria-hidden="true">
+          <header className="print-resume-header">
+            <div>
+              <h1>{CV_PROFILE.name}</h1>
+              <p className="print-resume-subtitle">{CV_PROFILE.tagline}</p>
+            </div>
+            <div className="print-resume-contact">
+              <div>{CV_PROFILE.location}</div>
+              <div>{CV_PROFILE.email}</div>
+              <div>github.com/Ankityadav071</div>
+              <div>ankityadav071.github.io/ankitdyadav-portfolio</div>
+            </div>
+          </header>
+
+          <section className="print-resume-summary">
+            <h2>Profile</h2>
+            <p>{CV_PROFILE.summary}</p>
+          </section>
+
+          <div className="print-resume-grid">
+            <div className="print-resume-main">
+              <section className="print-resume-block">
+                <h2>Education</h2>
+                <ul className="print-resume-list">
+                  {EDUCATION.map((edu) => (
+                    <li key={`print-${edu.degree}-${edu.period}`} className="print-resume-edu-item">
+                      <div className="print-resume-row">
+                        <strong>{edu.degree}</strong>
+                        <span className="print-resume-date">{edu.period}</span>
+                      </div>
+                      <div className="print-resume-muted">{edu.institution}</div>
+                      {edu.university && <div className="print-resume-muted">{edu.university}</div>}
+                      {(edu.score || edu.status) && (
+                        <div className="print-resume-score">{edu.score ?? edu.status}</div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="print-resume-block">
+                <h2>Selected Projects</h2>
+                <ul className="print-resume-list">
+                  {PROJECTS.map((project) => (
+                    <li key={`print-${project.id}`} className="print-resume-proj-item">
+                      <div className="print-resume-row">
+                        <strong>
+                          {project.title}
+                          <span className="print-resume-tag"> — {project.statusLabel}</span>
+                        </strong>
+                        <span className="print-resume-date">{project.platform}</span>
+                      </div>
+                      <div className="print-resume-muted">{project.tagline}</div>
+                      <div className="print-resume-meta">
+                        {project.liveUrl && <span>{project.liveUrl.replace(/^https?:\/\//, '')}</span>}
+                        {project.liveUrl && <span> · </span>}
+                        <span>
+                          {project.repo.visibility === 'public'
+                            ? `github.com/${project.repo.owner}/${project.repo.name}`
+                            : `${project.repo.owner}/${project.repo.name} (Private Repo)`}
+                        </span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+
+            <aside className="print-resume-side">
+              <section className="print-resume-block">
+                <h2>Technical &amp; Creative Skills</h2>
+                <ul className="print-resume-bullets">
+                  {SKILLS.technical.map((skill) => (
+                    <li key={`pt-${skill}`}>{skill}</li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="print-resume-block">
+                <h2>Professional Skills</h2>
+                <ul className="print-resume-bullets">
+                  {SKILLS.professional.map((skill) => (
+                    <li key={`pp-${skill}`}>{skill}</li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="print-resume-block">
+                <h2>Creative Writing</h2>
+                <ul className="print-resume-list">
+                  {DRAFT_UNIVERSES.map((u) => (
+                    <li key={`pw-${u.id}`} className="print-resume-edu-item">
+                      <strong>{u.title}</strong>
+                      <div className="print-resume-muted">{u.role}</div>
+                      <div className="print-resume-desc">{u.logline}</div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="print-resume-block">
+                <h2>Languages</h2>
+                <p className="print-resume-plain">{LANGUAGES.join(' · ')}</p>
+              </section>
+
+              <section className="print-resume-block">
+                <h2>Profiles</h2>
+                <ul className="print-resume-bullets">
+                  {SOCIALS.map((s) => (
+                    <li key={`ps-${s.label}`}>
+                      <strong>{s.label}:</strong> {s.handle}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </aside>
+          </div>
+
+          <footer className="print-resume-footer">
+            Public-safe redacted CV edition — for direct inquiries or full CV requests, contact{' '}
+            {CV_PROFILE.email}.
+          </footer>
+        </article>
       </section>
 
       {/* Closing kinetic marquee tape */}

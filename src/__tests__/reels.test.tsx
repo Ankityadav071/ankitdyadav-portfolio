@@ -65,12 +65,16 @@ describe('EndCreditsCV', () => {
     const user = userEvent.setup();
     const printSpy = vi.spyOn(window, 'print').mockImplementation(() => {});
 
-    render(<EndCreditsCV />);
+    const { container } = render(<EndCreditsCV />);
 
     const schoolMatches = screen.getAllByText(/Tagore Shiksha Sadan Inter College, Hapur/i);
-    expect(schoolMatches).toHaveLength(2);
-    expect(screen.getByText(/JMS Institute of Technology/i)).toBeInTheDocument();
-    expect(screen.getByText(/Government Polytechnic Ghaziabad/i)).toBeInTheDocument();
+    // 2 entries in on-screen CV + 2 entries in dedicated single-page A4 print resume
+    expect(schoolMatches).toHaveLength(4);
+    expect(container.querySelector('.print-resume')).toHaveTextContent(/Selected Projects/i);
+    expect(container.querySelector('.print-resume')).toHaveTextContent(/Crystal Verse/i);
+    expect(container.querySelector('.print-resume')).toHaveTextContent(/Zombieverse/i);
+    expect(screen.getAllByText(/JMS Institute of Technology/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Government Polytechnic Ghaziabad/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByRole('button', { name: /copy email/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /print \/ save redacted cv/i }));
