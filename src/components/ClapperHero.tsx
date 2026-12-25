@@ -6,12 +6,12 @@ import { useSfx } from '../utils/sfx';
 import { LiveClock } from './LiveClock';
 
 const DRAGGABLE_STICKERS = [
-  { id: 'vibecoder', text: 'VIBECODER', bg: 'bg-[var(--lime)] text-[var(--ink)]', rotate: -8, pos: 'top-8 left-[3%]' },
-  { id: 'filmmaker', text: 'FILMMAKER', bg: 'bg-[var(--coral)] text-white', rotate: 7, pos: 'top-10 right-[3%]' },
-  { id: 'scriptwriter', text: 'SCRIPTWRITER', bg: 'bg-[var(--sun)] text-[var(--ink)]', rotate: -5, pos: 'top-[220px] left-[2%]' },
-  { id: 'handle', text: '@ankitd.yadav', bg: 'bg-[var(--cobalt)] text-white', rotate: 6, pos: 'top-[230px] right-[2%]' },
-  { id: 'fps', text: '24 FPS', bg: 'bg-[var(--mint)] text-[var(--ink)]', rotate: -6, pos: 'top-[420px] left-[4%]' },
-  { id: 'nosleep', text: 'NO SLEEP', bg: 'bg-[var(--grape)] text-white', rotate: 8, pos: 'top-[430px] right-[4%]' },
+  { id: 'vibecoder', text: 'VIBECODER', bg: 'bg-[var(--lime)] text-[var(--ink)]', rotate: -8, pos: 'top-6 left-[3%]' },
+  { id: 'filmmaker', text: 'FILMMAKER', bg: 'bg-[var(--coral)] text-white', rotate: 7, pos: 'top-6 right-[3%]' },
+  { id: 'scriptwriter', text: 'SCRIPTWRITER', bg: 'bg-[var(--sun)] text-[var(--ink)]', rotate: -6, pos: 'top-[395px] left-[2%]' },
+  { id: 'handle', text: '@ankitd.yadav', bg: 'bg-[var(--cobalt)] text-white', rotate: 6, pos: 'top-[405px] right-[2%]' },
+  { id: 'fps', text: '24 FPS', bg: 'bg-[var(--mint)] text-[var(--ink)]', rotate: -5, pos: 'top-[540px] left-[6%]' },
+  { id: 'nosleep', text: 'NO SLEEP', bg: 'bg-[var(--grape)] text-white', rotate: 8, pos: 'top-[550px] right-[6%]' },
 ];
 
 const CONFETTI_PIECES = [
