@@ -129,7 +129,7 @@ export const PROJECTS: Project[] = [
     language: 'HTML · Web',
     role: 'Creator & Vibecoder',
     synopsis:
-      'A personal deployed web experience shipping live on Vercel. Kept close as a private codebase while open for visitors to explore directly at the deployed link.',
+      'A personal deployed web experience shipping live on Vercel. Kept closed as a private codebase while open for visitors to explore directly at the deployed link.',
     highlights: [
       'Live deployment hosted on Vercel',
       'Crafted through rapid vibecoding iteration',

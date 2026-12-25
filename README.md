@@ -2,7 +2,7 @@
 
 Personal creative portfolio repository for **Ankit Yadav** — aspiring filmmaker, scriptwriter (co-writer of draft universes *Crystal Verse* & *Zombieverse*), vibecoder, cinephile, meme editor (`@ankitd.yadav`), and Civil Engineering student from **Hapur, India**.
 
-> Built as a cinema edit-bay & screenplay archive using **React**, **Vite**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
+> Designed as a full-bleed 35mm cinema monograph featuring bespoke artwork plates, **Cormorant Garamond** & **Plus Jakarta Sans** typography, **React**, **Vite**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
 
 ## Featured Projects & Repositories
 
