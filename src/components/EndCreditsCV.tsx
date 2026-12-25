@@ -177,6 +177,33 @@ export function EndCreditsCV() {
         </div>
       </section>
 
+      {/* Closing kinetic marquee tape */}
+      <div
+        aria-hidden="true"
+        className="no-print overflow-hidden border-t-[3px] border-[var(--ink)] bg-[var(--coral)] py-3"
+      >
+        <div className="marquee-track items-center gap-8">
+          {[
+            'THANKS FOR SCROLLING',
+            'LET’S MAKE SOMETHING COOL',
+            'ay4304550@gmail.com',
+            '@ankitd.yadav',
+            'THANKS FOR SCROLLING',
+            'LET’S MAKE SOMETHING COOL',
+            'ay4304550@gmail.com',
+            '@ankitd.yadav',
+          ].map((text, idx) => (
+            <span
+              key={`${text}-${idx}`}
+              className="font-display flex items-center gap-8 text-xl font-extrabold whitespace-nowrap text-white sm:text-2xl"
+            >
+              <span>{text}</span>
+              <span className="inline-block h-2.5 w-2.5 rounded-full border border-[var(--ink)] bg-[var(--lime)]" />
+            </span>
+          ))}
+        </div>
+      </div>
+
       {/* Joyful Neo-Pop Wrap Footer */}
       <footer className="no-print border-t-[3px] border-[var(--ink)] bg-[var(--ink)] py-14 text-white">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 px-5 sm:px-8 md:flex-row md:items-end">

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Music2 } from 'lucide-react';
 import { CINEPHILE_LINKS, INTERESTS } from '../data/portfolio';
+import { useSfx } from '../utils/sfx';
 import { CopyButton } from './CopyButton';
 
 const STICKER_COLORS = [
@@ -15,6 +16,7 @@ const STICKER_COLORS = [
 
 export function CinephileDesk() {
   const [selectedInterest, setSelectedInterest] = useState(0);
+  const { play } = useSfx();
   const current = INTERESTS[selectedInterest];
 
   return (
@@ -94,7 +96,10 @@ export function CinephileDesk() {
                       type="button"
                       whileHover={{ scale: 1.06, rotate: 0 }}
                       whileTap={{ scale: 0.94 }}
-                      onClick={() => setSelectedInterest(idx)}
+                      onClick={() => {
+                        play('pop');
+                        setSelectedInterest(idx);
+                      }}
                       className={`pop-btn cursor-pointer rounded-full border-[2.5px] border-[var(--ink)] px-4 py-2 text-sm font-extrabold ${
                         STICKER_COLORS[idx % STICKER_COLORS.length]
                       } ${isActive ? 'ring-4 ring-[var(--cobalt)]/45' : ''}`}

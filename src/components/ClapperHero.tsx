@@ -1,13 +1,27 @@
 import { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowDownRight, Sparkles } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowDownRight, RotateCcw, Sparkles } from 'lucide-react';
 import { HERO_ART } from '../data/portfolio';
+import { useSfx } from '../utils/sfx';
 
 const DRAGGABLE_STICKERS = [
-  { id: 'vibecoder', text: 'VIBECODER', bg: 'bg-[var(--lime)]', rotate: -8, pos: 'top-8 left-[6%]' },
-  { id: 'filmmaker', text: 'FILMMAKER', bg: 'bg-[var(--coral)] text-white', rotate: 7, pos: 'top-10 right-[8%]' },
-  { id: 'scriptwriter', text: 'SCRIPTWRITER', bg: 'bg-[var(--sun)]', rotate: -5, pos: 'bottom-16 left-[5%]' },
-  { id: 'handle', text: '@ankitd.yadav', bg: 'bg-[var(--cobalt)] text-white', rotate: 6, pos: 'bottom-14 right-[6%]' },
+  { id: 'vibecoder', text: 'VIBECODER', bg: 'bg-[var(--lime)] text-[var(--ink)]', rotate: -8, pos: 'top-8 left-[4%]' },
+  { id: 'filmmaker', text: 'FILMMAKER', bg: 'bg-[var(--coral)] text-white', rotate: 7, pos: 'top-10 right-[5%]' },
+  { id: 'scriptwriter', text: 'SCRIPTWRITER', bg: 'bg-[var(--sun)] text-[var(--ink)]', rotate: -5, pos: 'top-[42%] left-[1%]' },
+  { id: 'handle', text: '@ankitd.yadav', bg: 'bg-[var(--cobalt)] text-white', rotate: 6, pos: 'top-[44%] right-[2%]' },
+  { id: 'fps', text: '24 FPS', bg: 'bg-[var(--mint)] text-[var(--ink)]', rotate: -6, pos: 'bottom-14 left-[7%]' },
+  { id: 'nosleep', text: 'NO SLEEP', bg: 'bg-[var(--grape)] text-white', rotate: 8, pos: 'bottom-16 right-[7%]' },
+];
+
+const CONFETTI_PIECES = [
+  { x: -86, y: -64, r: -160, color: 'bg-[var(--lime)]', shape: 'rounded-sm' },
+  { x: -58, y: -92, r: 120, color: 'bg-[var(--sun)]', shape: 'rounded-full' },
+  { x: -20, y: -102, r: -90, color: 'bg-[var(--cobalt)]', shape: 'rounded-sm' },
+  { x: 24, y: -96, r: 140, color: 'bg-[var(--mint)]', shape: 'rounded-full' },
+  { x: 64, y: -86, r: -130, color: 'bg-[var(--grape)]', shape: 'rounded-sm' },
+  { x: 92, y: -58, r: 180, color: 'bg-[var(--lime)]', shape: 'rounded-full' },
+  { x: 78, y: 46, r: -110, color: 'bg-[var(--sun)]', shape: 'rounded-sm' },
+  { x: -76, y: 48, r: 95, color: 'bg-[var(--cobalt)]', shape: 'rounded-full' },
 ];
 
 const TAPE_ITEMS = [
@@ -20,36 +34,66 @@ const TAPE_ITEMS = [
   'HAPUR, INDIA',
 ];
 
+const TAPE_ITEMS_2 = [
+  'OPEN FOR COLLABS',
+  'NOW BUILDING DRISHYA',
+  'LETTERBOXD: AnkitDyadav',
+  'MOCTALE: ankitdyadav',
+  '@ankitd.yadav',
+];
+
+function getVibeMessage(count: number): string {
+  if (count === 0) return 'Vibe Check';
+  if (count < 4) return `Vibe +${count}`;
+  if (count < 9) return `Vibe +${count} · certified`;
+  if (count < 15) return `Vibe +${count} · main character`;
+  return `Vibe +${count} · pure cinema`;
+}
+
 export function ClapperHero() {
   const dragBoundsRef = useRef<HTMLDivElement>(null);
   const [sparks, setSparks] = useState(0);
   const [burstKey, setBurstKey] = useState(0);
+  const [stickerEpoch, setStickerEpoch] = useState(0);
+  const [hasDragged, setHasDragged] = useState(false);
+  const { play } = useSfx();
 
   function triggerSpark() {
     setSparks((prev) => prev + 1);
     setBurstKey((prev) => prev + 1);
+    play('spark');
+  }
+
+  function resetStickers() {
+    setStickerEpoch((prev) => prev + 1);
+    setHasDragged(false);
+    play('pop');
   }
 
   return (
-    <header id="top" className="no-print dot-paper relative overflow-x-clip pt-24 pb-12 sm:pt-28">
+    <header id="top" className="no-print dot-paper relative overflow-x-clip pt-24 pb-8 sm:pt-28">
       <div
         ref={dragBoundsRef}
-        className="relative mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-14 md:py-20"
+        className="relative mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-14 md:py-16"
       >
-        {/* Draggable tossable stickers on desktop/tablet */}
+        {/* 6 Draggable tossable stickers on desktop */}
         <div className="hidden lg:block" aria-hidden="true">
           {DRAGGABLE_STICKERS.map((sticker, idx) => (
             <motion.div
-              key={sticker.id}
+              key={`${sticker.id}-${stickerEpoch}`}
               drag
               dragConstraints={dragBoundsRef}
               dragElastic={0.18}
-              whileDrag={{ scale: 1.12, rotate: 0, zIndex: 40 }}
-              whileHover={{ scale: 1.07 }}
-              initial={{ opacity: 0, scale: 0.7, rotate: sticker.rotate * 1.8 }}
+              onDragStart={() => {
+                setHasDragged(true);
+                play('pop');
+              }}
+              whileDrag={{ scale: 1.14, rotate: 0, zIndex: 40 }}
+              whileHover={{ scale: 1.08 }}
+              initial={{ opacity: 0, scale: 0.65, rotate: sticker.rotate * 1.8 }}
               animate={{ opacity: 1, scale: 1, rotate: sticker.rotate }}
-              transition={{ type: 'spring', stiffness: 320, damping: 20, delay: 0.1 + idx * 0.06 }}
-              className={`pop-shadow-sm absolute z-20 cursor-grab select-none rounded-full border-[3px] border-[var(--ink)] px-5 py-2 font-display text-sm font-extrabold tracking-wide active:cursor-grabbing ${sticker.bg} ${sticker.pos}`}
+              transition={{ type: 'spring', stiffness: 320, damping: 20, delay: 0.08 + idx * 0.05 }}
+              className={`pop-shadow-sm absolute z-20 cursor-grab select-none rounded-full border-[3px] border-[var(--ink)] px-4 py-2 font-display text-sm font-extrabold tracking-wide active:cursor-grabbing ${sticker.bg} ${sticker.pos}`}
             >
               {sticker.text}
             </motion.div>
@@ -58,9 +102,34 @@ export function ClapperHero() {
 
         {/* Centerpiece bold Neo-Pop hero layout */}
         <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border-2 border-[var(--ink)] bg-[var(--sun)] px-4 py-1.5 font-hand text-xl font-bold text-[var(--ink)] pop-shadow-sm -rotate-2">
-            <span>hey internet! grab &amp; toss the stickers</span>
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
+          {/* Live "Now Building" badge + sticker hint */}
+          <div className="mb-5 flex flex-wrap items-center justify-center gap-3">
+            <span className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--ink)] bg-[var(--mint)] px-3.5 py-1 text-xs font-extrabold text-[var(--ink)] pop-shadow-sm">
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full border border-[var(--ink)] bg-[var(--coral)]"
+              />
+              Currently building Drishya (Kotlin)
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[var(--ink)] bg-[var(--sun)] px-3.5 py-1 font-hand text-lg font-bold text-[var(--ink)] pop-shadow-sm -rotate-1">
+              <span>grab &amp; toss the stickers</span>
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
+            <AnimatePresence>
+              {hasDragged && (
+                <motion.button
+                  type="button"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  onClick={resetStickers}
+                  className="pop-btn inline-flex cursor-pointer items-center gap-1 rounded-full border-2 border-[var(--ink)] bg-white px-3 py-1 text-xs font-extrabold text-[var(--ink)] hover:bg-[var(--lime)]"
+                >
+                  <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                  <span>Reset stickers</span>
+                </motion.button>
+              )}
+            </AnimatePresence>
           </div>
 
           <motion.h1
@@ -70,9 +139,13 @@ export function ClapperHero() {
             className="font-display text-[clamp(3.6rem,11vw,8.4rem)] leading-[0.9] font-extrabold tracking-[-0.035em] text-[var(--ink)]"
           >
             I&apos;m{' '}
-            <span className="inline-block -rotate-2 rounded-2xl border-[3.5px] border-[var(--ink)] bg-[var(--lime)] px-4 py-0.5 pop-shadow sm:px-6">
+            <motion.span
+              whileHover={{ rotate: 3, scale: 1.04 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 18 }}
+              className="inline-block -rotate-2 cursor-default rounded-2xl border-[3.5px] border-[var(--ink)] bg-[var(--lime)] px-4 py-0.5 pop-shadow sm:px-6"
+            >
               Ankit
-            </span>{' '}
+            </motion.span>{' '}
             Yadav
           </motion.h1>
 
@@ -94,10 +167,11 @@ export function ClapperHero() {
             Hapur.
           </motion.p>
 
-          {/* Playful CTA row + interactive spark counter */}
+          {/* Playful CTA row + interactive confetti Vibe Check */}
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <a
               href="#screening-room"
+              onClick={() => play('pop')}
               className="pop-btn inline-flex items-center gap-2 rounded-full border-[3px] border-[var(--ink)] bg-[var(--cobalt)] px-7 py-3.5 text-sm font-bold text-white sm:text-base"
             >
               <span>See My Stuff</span>
@@ -106,6 +180,7 @@ export function ClapperHero() {
 
             <a
               href="#end-credits"
+              onClick={() => play('pop')}
               className="pop-btn inline-flex items-center gap-2 rounded-full border-[3px] border-[var(--ink)] bg-[var(--chalk)] px-6 py-3.5 text-sm font-bold text-[var(--ink)] sm:text-base"
             >
               <span>Read My CV</span>
@@ -117,16 +192,32 @@ export function ClapperHero() {
               className="pop-btn relative inline-flex cursor-pointer items-center gap-2 rounded-full border-[3px] border-[var(--ink)] bg-[var(--coral)] px-5 py-3.5 text-sm font-bold text-white"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
-              <span>{sparks === 0 ? 'Vibe Check' : `Vibe +${sparks}`}</span>
+              <span>{getVibeMessage(sparks)}</span>
               {burstKey > 0 && (
-                <motion.span
-                  key={burstKey}
-                  aria-hidden="true"
-                  initial={{ scale: 0.7, opacity: 1 }}
-                  animate={{ scale: 2.1, opacity: 0 }}
-                  transition={{ duration: 0.55 }}
-                  className="pointer-events-none absolute inset-0 rounded-full border-2 border-[var(--lime)]"
-                />
+                <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <motion.span
+                    key={`ring-${burstKey}`}
+                    initial={{ scale: 0.7, opacity: 1 }}
+                    animate={{ scale: 2.1, opacity: 0 }}
+                    transition={{ duration: 0.55 }}
+                    className="absolute inset-0 rounded-full border-2 border-[var(--lime)]"
+                  />
+                  {CONFETTI_PIECES.map((piece, i) => (
+                    <motion.span
+                      key={`c-${burstKey}-${i}`}
+                      initial={{ x: 0, y: 0, scale: 1, rotate: 0, opacity: 1 }}
+                      animate={{
+                        x: piece.x,
+                        y: piece.y,
+                        scale: 0.4,
+                        rotate: piece.r,
+                        opacity: 0,
+                      }}
+                      transition={{ duration: 0.7, ease: 'easeOut' }}
+                      className={`absolute h-3 w-3 border border-[var(--ink)] ${piece.color} ${piece.shape}`}
+                    />
+                  ))}
+                </span>
               )}
             </button>
           </div>
@@ -147,10 +238,10 @@ export function ClapperHero() {
           <motion.div
             initial={{ opacity: 0, y: 18, rotate: -1 }}
             animate={{ opacity: 1, y: 0, rotate: -1.5 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            whileHover={{ rotate: 0, scale: 1.01 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 22 }}
             className="pop-shadow-lg relative mx-auto mt-12 max-w-2xl rounded-2xl border-[3px] border-[var(--ink)] bg-white p-3 sm:p-4"
           >
-            {/* Washi tape corners */}
             <span
               aria-hidden="true"
               className="absolute -top-3.5 left-8 h-6 w-24 -rotate-6 border-2 border-[var(--ink)] bg-[var(--lime)]/90"
@@ -176,8 +267,8 @@ export function ClapperHero() {
         </div>
       </div>
 
-      {/* Loud crossed marquee tape banners */}
-      <div className="relative mt-14 space-y-3 overflow-hidden py-4" aria-hidden="true">
+      {/* Double crossed kinetic marquee tape ribbons */}
+      <div className="relative mt-14 space-y-2 overflow-hidden py-5" aria-hidden="true">
         <div className="-rotate-1 border-y-[3px] border-[var(--ink)] bg-[var(--lime)] py-3">
           <div className="marquee-track items-center gap-8">
             {[...TAPE_ITEMS, ...TAPE_ITEMS, ...TAPE_ITEMS, ...TAPE_ITEMS].map((item, idx) => (
@@ -189,6 +280,24 @@ export function ClapperHero() {
                 <span className="inline-block h-3 w-3 rotate-45 bg-[var(--ink)]" />
               </span>
             ))}
+          </div>
+        </div>
+
+        <div className="rotate-1 border-y-[3px] border-[var(--ink)] bg-[var(--ink)] py-2.5">
+          <div className="marquee-track marquee-reverse items-center gap-8">
+            {[...TAPE_ITEMS_2, ...TAPE_ITEMS_2, ...TAPE_ITEMS_2, ...TAPE_ITEMS_2].map(
+              (item, idx) => (
+                <span
+                  key={`b-${item}-${idx}`}
+                  className="font-display flex items-center gap-8 text-lg font-extrabold tracking-wider whitespace-nowrap text-[var(--chalk)] sm:text-xl"
+                >
+                  <span className={idx % 2 === 0 ? 'text-[var(--sun)]' : 'text-[var(--coral)]'}>
+                    {item}
+                  </span>
+                  <span className="inline-block h-2 w-2 rounded-full bg-[var(--lime)]" />
+                </span>
+              )
+            )}
           </div>
         </div>
       </div>

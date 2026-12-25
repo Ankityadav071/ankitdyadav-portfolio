@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { DRAFT_UNIVERSES } from '../data/portfolio';
+import { useSfx } from '../utils/sfx';
 
 export function WritersRoom() {
   const [activeId, setActiveId] = useState(DRAFT_UNIVERSES[0].id);
+  const { play } = useSfx();
   const active =
     DRAFT_UNIVERSES.find((item) => item.id === activeId) ?? DRAFT_UNIVERSES[0];
 
@@ -42,7 +44,10 @@ export function WritersRoom() {
                   id={`tab-${universe.id}`}
                   aria-selected={isSelected}
                   aria-controls={`panel-${universe.id}`}
-                  onClick={() => setActiveId(universe.id)}
+                  onClick={() => {
+                    play('flip');
+                    setActiveId(universe.id);
+                  }}
                   className={`pop-btn cursor-pointer rounded-full border-[3px] border-[var(--ink)] px-5 py-2.5 font-display text-base font-extrabold transition-colors ${
                     isSelected
                       ? idx === 0

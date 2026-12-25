@@ -1,11 +1,23 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { AlertTriangle, ExternalLink, Lock, ShieldCheck, X } from 'lucide-react';
+import {
+  AlertTriangle,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Lock,
+  ShieldCheck,
+  X,
+} from 'lucide-react';
 import type { Project } from '../data/portfolio';
+import { useSfx } from '../utils/sfx';
 
 interface ProductionSlateModalProps {
   project: Project;
   onClose: () => void;
+  onPrev?: () => void;
+  onNext?: () => void;
+  indexLabel?: string;
 }
 
 function getHeaderBg(id: string): string {
@@ -25,8 +37,15 @@ function getHeaderBg(id: string): string {
   }
 }
 
-export function ProductionSlateModal({ project, onClose }: ProductionSlateModalProps) {
+export function ProductionSlateModal({
+  project,
+  onClose,
+  onPrev,
+  onNext,
+  indexLabel,
+}: ProductionSlateModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const { play } = useSfx();
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
@@ -35,6 +54,10 @@ export function ProductionSlateModal({ project, onClose }: ProductionSlateModalP
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         onClose();
+      } else if (event.key === 'ArrowLeft' && onPrev) {
+        onPrev();
+      } else if (event.key === 'ArrowRight' && onNext) {
+        onNext();
       }
     }
 
@@ -47,7 +70,7 @@ export function ProductionSlateModal({ project, onClose }: ProductionSlateModalP
       document.body.style.overflow = originalOverflow;
       previouslyFocused?.focus();
     };
-  }, [onClose]);
+  }, [onClose, onPrev, onNext]);
 
   const isArchived = project.status === 'archived';
 
@@ -68,22 +91,29 @@ export function ProductionSlateModal({ project, onClose }: ProductionSlateModalP
       />
 
       <motion.div
+        key={project.id}
         initial={{ opacity: 0, y: 36, scale: 0.96, rotate: -1 }}
         animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
         exit={{ opacity: 0, y: 24, scale: 0.96 }}
         transition={{ type: 'spring', stiffness: 360, damping: 28 }}
         className="pop-shadow-lg relative z-10 max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border-[3px] border-[var(--ink)] bg-[var(--chalk)] sm:rounded-3xl"
       >
-        {/* Bold pop color top bar */}
         <div
           className={`flex items-start justify-between gap-4 border-b-[3px] border-[var(--ink)] p-6 ${getHeaderBg(
             project.id
           )}`}
         >
           <div>
-            <span className="inline-block rounded-full border-2 border-[var(--ink)] bg-white px-3 py-0.5 text-xs font-extrabold text-[var(--ink)]">
-              {project.statusLabel}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-block rounded-full border-2 border-[var(--ink)] bg-white px-3 py-0.5 text-xs font-extrabold text-[var(--ink)]">
+                {project.statusLabel}
+              </span>
+              {indexLabel && (
+                <span className="inline-block rounded-full border-2 border-[var(--ink)] bg-[var(--ink)] px-2.5 py-0.5 text-[11px] font-extrabold text-white tabular-nums">
+                  {indexLabel}
+                </span>
+              )}
+            </div>
             <h3
               id="slate-modal-title"
               className="font-display mt-3 text-4xl leading-[0.92] font-extrabold sm:text-5xl"
@@ -107,7 +137,6 @@ export function ProductionSlateModal({ project, onClose }: ProductionSlateModalP
         </div>
 
         <div className="p-6 sm:p-8">
-          {/* Artwork preview */}
           <div className="mb-6 aspect-[16/9] w-full overflow-hidden rounded-2xl border-[3px] border-[var(--ink)] bg-[var(--ink)] pop-shadow-sm">
             <img
               src={project.posterImage}
@@ -205,6 +234,41 @@ export function ProductionSlateModal({ project, onClose }: ProductionSlateModalP
               </span>
             )}
           </div>
+
+          {/* Trading-card Next / Previous project flipper */}
+          {onPrev && onNext && (
+            <div className="mt-6 flex items-center justify-between gap-3 border-t-2 border-[var(--ink)]/15 pt-5">
+              <button
+                type="button"
+                onClick={() => {
+                  play('flip');
+                  onPrev();
+                }}
+                aria-label="Previous project"
+                className="pop-btn inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-[var(--ink)] bg-white px-4 py-2 text-xs font-extrabold text-[var(--ink)] hover:bg-[var(--sun)]"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                <span>Previous</span>
+              </button>
+
+              <span className="hidden text-[11px] font-bold text-[var(--ink-muted)] sm:inline">
+                Use ← / → arrow keys to flip cards
+              </span>
+
+              <button
+                type="button"
+                onClick={() => {
+                  play('flip');
+                  onNext();
+                }}
+                aria-label="Next project"
+                className="pop-btn inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-[var(--ink)] bg-[var(--lime)] px-4 py-2 text-xs font-extrabold text-[var(--ink)]"
+              >
+                <span>Next</span>
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
       </motion.div>
     </div>

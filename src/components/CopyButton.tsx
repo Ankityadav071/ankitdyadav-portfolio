@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
+import { useSfx } from '../utils/sfx';
 
 interface CopyButtonProps {
   value: string;
@@ -15,6 +16,7 @@ export function CopyButton({
   className = '',
 }: CopyButtonProps) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'fallback'>('idle');
+  const { play } = useSfx();
 
   useEffect(() => {
     if (status === 'idle') return;
@@ -29,6 +31,7 @@ export function CopyButton({
       }
       await navigator.clipboard.writeText(value);
       setStatus('copied');
+      play('copy');
     } catch {
       setStatus('fallback');
     }
