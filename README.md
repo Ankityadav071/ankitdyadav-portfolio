@@ -31,6 +31,7 @@ Personal creative portfolio repository for **Ankit Yadav** — aspiring filmmake
 - **Letterboxd:** [AnkitDyadav](https://letterboxd.com/AnkitDyadav/)
 - **Moctale:** ID `ankitdyadav` — [moctale.in](https://www.moctale.in/)
 - **Instagram (Meme & Edit Page):** [@ankitd.yadav](https://instagram.com/ankitd.yadav)
+- **LinkedIn:** [ankit-yadav-2534a1326](https://in.linkedin.com/in/ankit-yadav-2534a1326)
 - **Email:** [ay4304550@gmail.com](mailto:ay4304550@gmail.com)
 
 ## Redacted Public CV Summary

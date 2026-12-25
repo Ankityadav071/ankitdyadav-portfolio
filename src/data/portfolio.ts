@@ -437,6 +437,7 @@ export const LANGUAGES = ['Hindi', 'English'];
 
 export const SOCIALS: SocialLink[] = [
   { label: 'GitHub', handle: 'Ankityadav071', url: 'https://github.com/Ankityadav071' },
+  { label: 'LinkedIn', handle: 'ankit-yadav-2534a1326', url: 'https://in.linkedin.com/in/ankit-yadav-2534a1326' },
   { label: 'Instagram', handle: '@ankitd.yadav', url: 'https://instagram.com/ankitd.yadav' },
   { label: 'Letterboxd', handle: 'AnkitDyadav', url: 'https://letterboxd.com/AnkitDyadav/' },
   { label: 'Moctale', handle: 'ankitdyadav', url: 'https://www.moctale.in/' },

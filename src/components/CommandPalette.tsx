@@ -174,6 +174,17 @@ export function CommandPalette({ open, onClose, onOpenProject }: CommandPaletteP
         },
       },
       {
+        id: 'link-li',
+        group: 'Actions',
+        label: 'Open LinkedIn Profile',
+        hint: 'ankit-yadav-2534a1326',
+        kind: 'link',
+        run: () => {
+          window.open('https://in.linkedin.com/in/ankit-yadav-2534a1326', '_blank', 'noopener,noreferrer');
+          onClose();
+        },
+      },
+      {
         id: 'link-ig',
         group: 'Actions',
         label: 'Open Instagram @ankitd.yadav',
