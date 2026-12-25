@@ -103,26 +103,37 @@ export function ProductionSlateModal({
             project.id
           )}`}
         >
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-block rounded-full border-2 border-[var(--ink)] bg-white px-3 py-0.5 text-xs font-extrabold text-[var(--ink)]">
-                {project.statusLabel}
-              </span>
-              {indexLabel && (
-                <span className="inline-block rounded-full border-2 border-[var(--ink)] bg-[var(--ink)] px-2.5 py-0.5 text-[11px] font-extrabold text-white tabular-nums">
-                  {indexLabel}
+          <div className="flex items-center gap-4">
+            {project.logoImage && (
+              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-[3px] border-[var(--ink)] bg-white p-1.5 pop-shadow-sm">
+                <img
+                  src={project.logoImage}
+                  alt={project.logoAlt ?? `${project.title} logo`}
+                  className="h-full w-full rounded-xl object-contain"
+                />
+              </div>
+            )}
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-block rounded-full border-2 border-[var(--ink)] bg-white px-3 py-0.5 text-xs font-extrabold text-[var(--ink)]">
+                  {project.statusLabel}
                 </span>
-              )}
+                {indexLabel && (
+                  <span className="inline-block rounded-full border-2 border-[var(--ink)] bg-[var(--ink)] px-2.5 py-0.5 text-[11px] font-extrabold text-white tabular-nums">
+                    {indexLabel}
+                  </span>
+                )}
+              </div>
+              <h3
+                id="slate-modal-title"
+                className="font-display mt-2.5 text-4xl leading-[0.92] font-extrabold sm:text-5xl"
+              >
+                {project.title}
+                {project.nativeTitle && (
+                  <span className="ml-2 text-2xl font-bold opacity-85">{project.nativeTitle}</span>
+                )}
+              </h3>
             </div>
-            <h3
-              id="slate-modal-title"
-              className="font-display mt-3 text-4xl leading-[0.92] font-extrabold sm:text-5xl"
-            >
-              {project.title}
-              {project.nativeTitle && (
-                <span className="ml-2 text-2xl font-bold opacity-85">{project.nativeTitle}</span>
-              )}
-            </h3>
           </div>
 
           <button

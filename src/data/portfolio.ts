@@ -7,6 +7,10 @@ import posterVaultImg from '../assets/poster-vault.jpg';
 import posterCkpImg from '../assets/poster-ckp.jpg';
 import crystalVerseImg from '../assets/crystal-verse.jpg';
 import zombieverseImg from '../assets/zombieverse.jpg';
+import logoRaven from '../assets/logos/raven.png';
+import logoReviewmyx from '../assets/logos/reviewmyx.png';
+import logoScriptshow from '../assets/logos/scriptshow.png';
+import logoCkp from '../assets/logos/ckp.png';
 
 export type ProjectStatus = 'live' | 'in-progress' | 'vault' | 'archived';
 
@@ -41,6 +45,8 @@ export interface Project {
   liveLabel?: string;
   posterImage: string;
   posterAlt: string;
+  logoImage?: string;
+  logoAlt?: string;
   repo: ProjectRepo;
 }
 
@@ -51,6 +57,7 @@ export interface DraftUniverse {
   stage: string;
   stillImage: string;
   stillAlt: string;
+  logline: string;
   slugline: string;
   actionLines: string[];
   noteTitle: string;
@@ -111,6 +118,8 @@ export const PROJECTS: Project[] = [
     liveLabel: 'Launch Raven App',
     posterImage: posterRavenImg,
     posterAlt: 'Vintage matte-black typewriter with ivory page and dark raven feather in moonlight',
+    logoImage: logoRaven,
+    logoAlt: 'Raven App official logo',
     repo: {
       name: 'Raven-App',
       owner: 'Ankityadav071',
@@ -121,7 +130,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'reviewmyx',
     title: 'ReviewMyX',
-    tagline: '“In love of You” — a live web experience deployed on Vercel.',
+    tagline: 'Live web experience deployed on Vercel.',
     status: 'live',
     statusLabel: 'Live',
     year: '2026',
@@ -139,6 +148,8 @@ export const PROJECTS: Project[] = [
     liveLabel: 'Open ReviewMyX',
     posterImage: posterReviewmyxImg,
     posterAlt: 'Rain-streaked midnight window glowing with vermilion and blue city bokeh',
+    logoImage: logoReviewmyx,
+    logoAlt: 'ReviewMyX official logo',
     repo: {
       name: 'ReviewMyX',
       owner: 'Ankityadav071',
@@ -166,6 +177,8 @@ export const PROJECTS: Project[] = [
     liveLabel: 'Visit ScriptShow',
     posterImage: posterScriptshowImg,
     posterAlt: 'Bound screenplay resting inside a stark circular spotlight on a black stage floor',
+    logoImage: logoScriptshow,
+    logoAlt: 'ScriptShow official logo',
     repo: {
       name: 'scriptshow',
       owner: 'Ankityadav071',
@@ -247,6 +260,8 @@ export const PROJECTS: Project[] = [
     liveLabel: 'Open Defunct Archive',
     posterImage: posterCkpImg,
     posterAlt: 'Empty vintage cinema hall with burgundy velvet seats and a lone film canister in a beam of light',
+    logoImage: logoCkp,
+    logoAlt: 'Cinema Ki Pathshala official logo',
     repo: {
       name: 'Cinemakipathsala',
       owner: 'Ankityadav071',
@@ -263,33 +278,52 @@ export const DRAFT_UNIVERSES: DraftUniverse[] = [
     stage: 'In Development',
     stillImage: crystalVerseImg,
     stillAlt: 'Raw quartz crystal splitting a beam of light beside an open cream linen notebook on dark slate',
+    logline: 'A universe where powers come from crystals of different colours and shapes.',
     slugline: 'INT. WRITERS’ ROOM — LATE NIGHT',
     actionLines: [
-      'An original shared universe currently taking shape across draft pages, world notes, and character sheets.',
-      'No early spoilers leave the desk yet — just structure, atmosphere, and long nights refining how every scene earns its cut.',
+      'A universe where powers come from crystals of different colours and shapes.',
+      'Every hue carries its own rules, geometry, and cost — currently expanding through draft notes, arcs, and character sheets.',
     ],
-    noteTitle: 'Margin Note',
+    noteTitle: 'Writers’ Room Note',
     noteBody:
-      'Co-written draft universe under active creative iteration. Logline and full synopsis will drop once the draft locks.',
-    tags: ['Original Universe', 'Co-Writer', 'Worldbuilding'],
+      'Co-written draft universe in active development. More lore and full screenplay pages drop once the draft locks.',
+    tags: ['Crystal Powers', 'Original Universe', 'Co-Writer'],
   },
   {
     id: 'zombieverse',
     title: 'Zombieverse',
-    role: 'Co-writer · Draft Universe',
+    role: 'Co-writer · Movie Trilogy',
     stage: 'In Development',
     stillImage: zombieverseImg,
     stillAlt: 'Empty misty highway overpass fading into dusk fog with a single glowing crimson signal light',
+    logline: 'A trilogy movie being created with my buddy filmmaker.',
     slugline: 'EXT. OPEN DRAFT — DUSK',
     actionLines: [
-      'A second co-written universe exploring tension, pacing, and ensemble storytelling inside a survival canvas.',
-      'Kept under wraps while story beats, arcs, and revisions continue moving from rough draft to final shooting script.',
+      'A trilogy movie being created with my buddy filmmaker.',
+      'Three interconnected chapters mapped out for tension, pacing, and big-screen survival storytelling — currently taking shape from draft to script.',
     ],
-    noteTitle: 'Margin Note',
+    noteTitle: 'Writers’ Room Note',
     noteBody:
-      'Co-written draft universe currently in development. Story details stay locked inside the writers’ room until ready for release.',
-    tags: ['Shared Universe', 'Co-Writer', 'Screenplay Craft'],
+      'Co-written movie trilogy in development alongside my buddy filmmaker. Story beats stay locked inside the room until release.',
+    tags: ['Movie Trilogy', 'Co-Writer', 'Buddy Filmmaker'],
   },
+];
+
+export const MOVIE_GENRES = [
+  { label: 'Horror', note: 'Atmosphere, dread, and staying up past 2 AM.' },
+  { label: 'Thriller', note: 'Tight pacing, twists, and zero wasted scenes.' },
+  { label: 'Indie Wholesome Movies', note: 'Quiet comfort cinema that stays with you.' },
+];
+
+export const MUSIC_ARTISTS = [
+  'Sai Abhyankkar',
+  'Anirudh',
+  'Arijit Singh',
+  'The Local Train',
+  'Farak',
+  'Zohaan',
+  'Mann Panu',
+  '& more',
 ];
 
 export const CINEPHILE_LINKS: CinephileLink[] = [
@@ -297,7 +331,7 @@ export const CINEPHILE_LINKS: CinephileLink[] = [
     platform: 'Letterboxd',
     handle: 'AnkitDyadav',
     url: 'https://letterboxd.com/AnkitDyadav/',
-    description: 'Film diary, ratings, watchlists, and the cinema rabbit holes that fuel my writing.',
+    description: 'Film diary, ratings, and watchlists — way easier than picking just one favorite.',
     ctaLabel: 'Open Letterboxd',
   },
   {
@@ -312,8 +346,8 @@ export const CINEPHILE_LINKS: CinephileLink[] = [
 
 export const INTERESTS = [
   { label: 'Cinema & Film Analysis', note: 'Studying framing, pacing, and how a scene earns its silence.' },
-  { label: 'Music', note: 'Soundtracks, playlists, and late-night headphones while drafting.' },
-  { label: 'Screenwriting', note: 'Co-writing draft universes and tightening every beat.' },
+  { label: 'Music', note: 'Soundtracks, indie bands, and late-night headphones while drafting.' },
+  { label: 'Screenwriting', note: 'Co-writing Crystal Verse and the Zombieverse trilogy.' },
   { label: 'Vibecoding', note: 'Turning restless ideas directly into live web and Android apps.' },
   { label: 'Meme & Video Editing', note: 'Timing cuts, rhythm, and internet humor for @ankitd.yadav.' },
   { label: 'Civil Engineering Craft', note: 'Precision, blueprints, and AutoCAD grounding the creative work.' },

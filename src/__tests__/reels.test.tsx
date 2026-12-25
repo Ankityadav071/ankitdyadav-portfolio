@@ -22,7 +22,7 @@ describe('WritersRoom', () => {
 });
 
 describe('CinephileDesk', () => {
-  it('links Letterboxd AnkitDyadav and exposes copyable Moctale ID ankitdyadav', () => {
+  it('links Letterboxd AnkitDyadav, exposes copyable Moctale ID, and shows genres and artists', () => {
     render(<CinephileDesk />);
 
     expect(screen.getByRole('link', { name: /open letterboxd/i })).toHaveAttribute(
@@ -35,6 +35,12 @@ describe('CinephileDesk', () => {
       'href',
       'https://www.moctale.in/'
     );
+    expect(screen.getByText('Horror')).toBeInTheDocument();
+    expect(screen.getByText('Thriller')).toBeInTheDocument();
+    expect(screen.getByText('Indie Wholesome Movies')).toBeInTheDocument();
+    expect(screen.getByText('Sai Abhyankkar')).toBeInTheDocument();
+    expect(screen.getByText('Anirudh')).toBeInTheDocument();
+    expect(screen.getByText('The Local Train')).toBeInTheDocument();
   });
 });
 

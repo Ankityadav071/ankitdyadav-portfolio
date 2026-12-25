@@ -201,23 +201,34 @@ export function ScreeningRoom() {
                     </div>
 
                     <div className="p-5">
-                      <h3 className="font-display text-3xl leading-[0.95] font-extrabold">
-                        <button
-                          type="button"
-                          onClick={() => openProject(project)}
-                          className="cursor-pointer text-left hover:underline"
-                        >
-                          {project.title}
-                        </button>
-                        {project.nativeTitle && (
-                          <span className="ml-2 text-base font-bold opacity-80">
-                            {project.nativeTitle}
-                          </span>
+                      <div className="flex items-center gap-3.5">
+                        {project.logoImage && (
+                          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-2xl border-[2.5px] border-[var(--ink)] bg-white p-1 pop-shadow-sm">
+                            <img
+                              src={project.logoImage}
+                              alt={project.logoAlt ?? `${project.title} logo`}
+                              className="h-full w-full rounded-xl object-contain"
+                            />
+                          </div>
                         )}
-                      </h3>
+                        <h3 className="font-display text-3xl leading-[0.95] font-extrabold">
+                          <button
+                            type="button"
+                            onClick={() => openProject(project)}
+                            className="cursor-pointer text-left hover:underline"
+                          >
+                            {project.title}
+                          </button>
+                          {project.nativeTitle && (
+                            <span className="ml-2 block text-base font-bold opacity-80 sm:inline">
+                              {project.nativeTitle}
+                            </span>
+                          )}
+                        </h3>
+                      </div>
 
                       <p
-                        className={`mt-2.5 text-sm leading-relaxed font-medium ${
+                        className={`mt-3 text-sm leading-relaxed font-medium ${
                           isDarkCard ? 'text-white/90' : 'text-[var(--ink)]/85'
                         }`}
                       >
@@ -320,12 +331,16 @@ export function ScreeningRoom() {
                       type="button"
                       onClick={() => openProject(project)}
                       aria-label={`Inspect ${project.title}`}
-                      className="h-16 w-20 shrink-0 cursor-pointer overflow-hidden rounded-xl border-2 border-[var(--ink)] bg-[var(--ink)]"
+                      className={`h-16 w-16 shrink-0 cursor-pointer overflow-hidden rounded-2xl border-2 border-[var(--ink)] ${
+                        project.logoImage ? 'bg-white p-1.5' : 'bg-[var(--ink)]'
+                      }`}
                     >
                       <img
-                        src={project.posterImage}
-                        alt={project.posterAlt}
-                        className="h-full w-full object-cover"
+                        src={project.logoImage ?? project.posterImage}
+                        alt={project.logoAlt ?? project.posterAlt}
+                        className={`h-full w-full ${
+                          project.logoImage ? 'rounded-xl object-contain' : 'object-cover'
+                        }`}
                       />
                     </button>
 

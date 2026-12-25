@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Music2 } from 'lucide-react';
-import { CINEPHILE_LINKS, INTERESTS } from '../data/portfolio';
+import { ArrowUpRight, Film, Music2 } from 'lucide-react';
+import {
+  CINEPHILE_LINKS,
+  INTERESTS,
+  MOVIE_GENRES,
+  MUSIC_ARTISTS,
+} from '../data/portfolio';
 import { useSfx } from '../utils/sfx';
 import { CopyButton } from './CopyButton';
 
@@ -12,6 +17,12 @@ const STICKER_COLORS = [
   'bg-[var(--mint)] text-[var(--ink)] rotate-1',
   'bg-white text-[var(--ink)] -rotate-2',
   'bg-[var(--grape)] text-white rotate-2',
+];
+
+const GENRE_COLORS = [
+  'bg-[var(--coral)] text-white -rotate-1',
+  'bg-[var(--ink)] text-[var(--lime)] rotate-1',
+  'bg-[var(--mint)] text-[var(--ink)] -rotate-1',
 ];
 
 export function CinephileDesk() {
@@ -26,16 +37,41 @@ export function CinephileDesk() {
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Left: Bold Letterboxd & Moctale cards */}
+          {/* Left: Letterboxd, Moctale & Favorite Genres */}
           <div className="lg:col-span-6">
             <span className="inline-block -rotate-2 rounded-full border-2 border-[var(--ink)] bg-[var(--lime)] px-4 py-1 font-hand text-xl font-bold text-[var(--ink)] pop-shadow-sm">
-              movies, ratings &amp; vibes
+              genres over fav lists
             </span>
             <h2 className="font-display mt-3 text-[clamp(3rem,7vw,5rem)] leading-[0.92] font-extrabold tracking-[-0.03em] text-white">
               Watchlist &amp; Taste
             </h2>
 
-            <div className="mt-8 space-y-6">
+            {/* Honest Genres card instead of picking favorite movies */}
+            <div className="pop-shadow mt-8 rounded-3xl border-[3px] border-[var(--ink)] bg-[var(--sun)] p-6 text-[var(--ink)]">
+              <div className="flex items-center gap-2">
+                <Film className="h-5 w-5" aria-hidden="true" />
+                <h3 className="font-display text-2xl font-extrabold">Favorite Movie Genres</h3>
+              </div>
+              <p className="mt-2 font-hand text-xl font-bold text-[var(--ink)]/90">
+                &ldquo;It&apos;s hard to pick favorite movies in a world this huge — so here are my
+                genres instead.&rdquo;
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                {MOVIE_GENRES.map((genre, idx) => (
+                  <span
+                    key={genre.label}
+                    title={genre.note}
+                    className={`rounded-full border-[2.5px] border-[var(--ink)] px-4 py-1.5 text-sm font-extrabold pop-shadow-sm ${
+                      GENRE_COLORS[idx % GENRE_COLORS.length]
+                    }`}
+                  >
+                    {genre.label}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-6 space-y-5">
               {CINEPHILE_LINKS.map((item, idx) => (
                 <div
                   key={item.platform}
@@ -74,20 +110,44 @@ export function CinephileDesk() {
             </div>
           </div>
 
-          {/* Right: Interactive clickable Hobby Sticker Cloud */}
-          <div className="lg:col-span-6 lg:pt-12">
+          {/* Right: Music Artists on Repeat + Interactive Hobby Sticker Cloud */}
+          <div className="space-y-6 lg:col-span-6 lg:pt-12">
+            {/* Real Music Artists card */}
             <div className="pop-shadow-lg rounded-3xl border-[3px] border-[var(--ink)] bg-[var(--chalk)] p-6 text-[var(--ink)] sm:p-8">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="inline-flex items-center gap-2 font-display text-3xl font-extrabold">
                   <Music2 className="h-6 w-6 text-[var(--coral)]" aria-hidden="true" />
-                  <span>Music &amp; Hobbies</span>
+                  <span>Artists on Repeat</span>
                 </h3>
+                <span className="font-hand text-xl font-bold text-[var(--ink-muted)]">
+                  playlist vibe
+                </span>
+              </div>
+
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                {MUSIC_ARTISTS.map((artist, idx) => (
+                  <span
+                    key={artist}
+                    className={`rounded-full border-[2.5px] border-[var(--ink)] px-4 py-1.5 text-sm font-extrabold pop-shadow-sm ${
+                      STICKER_COLORS[idx % STICKER_COLORS.length]
+                    }`}
+                  >
+                    {artist}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Interactive Hobby Sticker Cloud */}
+            <div className="pop-shadow-lg rounded-3xl border-[3px] border-[var(--ink)] bg-[var(--chalk)] p-6 text-[var(--ink)] sm:p-8">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-display text-3xl font-extrabold">Hobbies &amp; Side Quests</h3>
                 <span className="font-hand text-xl font-bold text-[var(--ink-muted)]">
                   tap any sticker!
                 </span>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-3">
                 {INTERESTS.map((interest, idx) => {
                   const isActive = idx === selectedInterest;
                   return (
@@ -114,7 +174,7 @@ export function CinephileDesk() {
                 key={current.label}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-8 rounded-2xl border-[2.5px] border-[var(--ink)] bg-[var(--sun)] p-5 pop-shadow-sm"
+                className="mt-6 rounded-2xl border-[2.5px] border-[var(--ink)] bg-[var(--sun)] p-5 pop-shadow-sm"
               >
                 <p className="font-display text-xl font-extrabold">{current.label}</p>
                 <p className="mt-1.5 text-sm font-medium text-[var(--ink)]/90">{current.note}</p>

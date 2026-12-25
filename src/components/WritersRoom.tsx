@@ -24,8 +24,8 @@ export function WritersRoom() {
               Writers&apos; Room
             </h2>
             <p className="mt-3 max-w-[52ch] text-base font-medium text-[var(--ink)]/80">
-              Co-writing two original draft universes right now. No spoilers leave the desk until
-              the scripts lock.
+              Co-writing two wild ideas right now — a crystal-powered universe and a zombie movie
+              trilogy with my buddy filmmaker.
             </p>
           </div>
 
