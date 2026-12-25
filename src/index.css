@@ -204,11 +204,11 @@
   }
 }
 
-/* Colorful single-page A4 Neo-Pop print stylesheet for redacted CV */
+/* Colorful single-page A4 & US Letter Neo-Pop print stylesheet for redacted CV */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 7mm;
+    margin: 6mm;
   }
 
   *,
@@ -220,12 +220,18 @@
   }
 
   html,
-  body {
+  body,
+  #root,
+  body > div,
+  .min-h-screen {
     background-color: #FFFBF0 !important;
     color: #111111 !important;
-    font-size: 9pt !important;
+    font-size: 8.8pt !important;
     margin: 0 !important;
     padding: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
   }
 
   .no-print {
@@ -236,7 +242,7 @@
     background-color: #FFFBF0 !important;
     background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1px, transparent 1px) !important;
     background-size: 16px 16px !important;
-    padding: 6px !important;
+    padding: 4px !important;
     margin: 0 !important;
     min-height: 0 !important;
   }
@@ -249,9 +255,9 @@
 
   .print-cv-sheet {
     border: 2.5px solid #111111 !important;
-    border-radius: 18px !important;
-    box-shadow: 5px 5px 0 #111111 !important;
-    padding: 16px !important;
+    border-radius: 16px !important;
+    box-shadow: 4px 4px 0 #111111 !important;
+    padding: 13px !important;
     background: #FFFFFF !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
@@ -262,33 +268,33 @@
     flex-direction: row !important;
     justify-content: space-between !important;
     align-items: flex-end !important;
-    gap: 12px !important;
-    padding: 14px 18px !important;
+    gap: 10px !important;
+    padding: 10px 15px !important;
     border: 2.5px solid #111111 !important;
-    border-radius: 14px !important;
+    border-radius: 12px !important;
     box-shadow: 3px 3px 0 #111111 !important;
   }
 
   .print-cv-name {
-    font-size: 28pt !important;
+    font-size: 25pt !important;
     line-height: 0.92 !important;
   }
 
   .print-cv-tagline {
-    font-size: 8.5pt !important;
-    margin-top: 4px !important;
+    font-size: 8pt !important;
+    margin-top: 3px !important;
   }
 
   .print-cv-chip {
-    font-size: 7.5pt !important;
-    padding: 3px 9px !important;
+    font-size: 7.2pt !important;
+    padding: 2.5px 8px !important;
   }
 
   .print-cv-grid {
     display: grid !important;
     grid-template-columns: 1.38fr 0.92fr !important;
-    gap: 16px !important;
-    margin-top: 14px !important;
+    gap: 13px !important;
+    margin-top: 11px !important;
     align-items: start !important;
   }
 
@@ -296,7 +302,7 @@
   .print-cv-side {
     display: flex !important;
     flex-direction: column !important;
-    gap: 11px !important;
+    gap: 9px !important;
   }
 
   .print-cv-side > *,
@@ -318,10 +324,10 @@
   }
 
   .print-cv-edu-list {
-    margin-top: 7px !important;
+    margin-top: 5px !important;
     display: flex !important;
     flex-direction: column !important;
-    gap: 6px !important;
+    gap: 4.5px !important;
   }
 
   .print-cv-edu-list > li {
@@ -329,42 +335,42 @@
   }
 
   .print-cv-edu-card {
-    padding: 7px 10px !important;
+    padding: 5.5px 9px !important;
     border-radius: 10px !important;
     border-width: 1.5px !important;
     break-inside: avoid !important;
   }
 
   .print-cv-edu-title {
-    font-size: 8.6pt !important;
+    font-size: 8.3pt !important;
   }
 
   .print-cv-pill {
-    font-size: 7pt !important;
-    padding: 1px 7px !important;
+    font-size: 6.8pt !important;
+    padding: 1px 6px !important;
   }
 
   .print-cv-muted {
-    font-size: 7.4pt !important;
-    line-height: 1.25 !important;
+    font-size: 7.2pt !important;
+    line-height: 1.22 !important;
   }
 
   .print-cv-score {
-    font-size: 7pt !important;
+    font-size: 6.8pt !important;
     padding: 1px 6px !important;
-    margin-top: 3px !important;
+    margin-top: 2px !important;
   }
 
   .print-cv-proj-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 6px !important;
-    margin-top: 7px !important;
+    gap: 4.5px !important;
+    margin-top: 5px !important;
   }
 
   .print-cv-proj-card {
-    padding: 6px 8px !important;
-    border-radius: 9px !important;
+    padding: 5px 7px !important;
+    border-radius: 8px !important;
     border-width: 1.5px !important;
     break-inside: avoid !important;
   }
