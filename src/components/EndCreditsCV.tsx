@@ -28,8 +28,8 @@ export function EndCreditsCV() {
               End Credits &amp; CV
             </h2>
             <p className="mt-3 max-w-[54ch] text-sm leading-relaxed text-[var(--muted-stock)]">
-              Public-safe edition — personal phone number, date of birth, family details, and street
-              address are intentionally redacted.
+              Public-safe edition — private personal details and direct contact identifiers are
+              intentionally redacted.
             </p>
           </div>
 

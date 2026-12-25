@@ -115,10 +115,11 @@ describe('Privacy & repo hygiene', () => {
     atob('dGVsZWdyYW0tZG93bmxvYWQtYm90'),
   ];
 
-  it('contains zero redacted PII or excluded repo names in source, HTML, and CSS', () => {
+  it('contains zero redacted PII or excluded repo names in source, HTML, CSS, and README', () => {
     const files = [
       ...collectFiles(join(PROJECT_ROOT, 'src')),
       join(PROJECT_ROOT, 'index.html'),
+      join(PROJECT_ROOT, 'README.md'),
     ];
     for (const file of files) {
       const content = readFileSync(file, 'utf-8');
