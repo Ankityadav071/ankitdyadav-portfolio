@@ -204,22 +204,28 @@
   }
 }
 
-/* Executive single-page A4 print stylesheet for redacted CV */
+/* Colorful single-page A4 Neo-Pop print stylesheet for redacted CV */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 12mm 13mm;
+    margin: 7mm;
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
   }
 
   html,
   body {
-    background: #ffffff !important;
+    background-color: #FFFBF0 !important;
     color: #111111 !important;
-    font-family: 'DM Sans', Arial, sans-serif !important;
     font-size: 9pt !important;
-    line-height: 1.38 !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .no-print {
@@ -227,185 +233,173 @@
   }
 
   .print-cv-root {
-    background: #ffffff !important;
-    background-image: none !important;
+    background-color: #FFFBF0 !important;
+    background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1px, transparent 1px) !important;
+    background-size: 16px 16px !important;
+    padding: 6px !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .print-cv-wrap {
+    max-width: 100% !important;
     padding: 0 !important;
     margin: 0 !important;
   }
 
-  .print-resume {
-    display: block !important;
-    width: 100% !important;
-    color: #111111 !important;
-    background: #ffffff !important;
+  .print-cv-sheet {
+    border: 2.5px solid #111111 !important;
+    border-radius: 18px !important;
+    box-shadow: 5px 5px 0 #111111 !important;
+    padding: 16px !important;
+    background: #FFFFFF !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
-  .print-resume-header {
+  .print-cv-header {
     display: flex !important;
+    flex-direction: row !important;
     justify-content: space-between !important;
     align-items: flex-end !important;
-    gap: 16px !important;
-    border-bottom: 2px solid #111111 !important;
-    padding-bottom: 10px !important;
-    margin-bottom: 12px !important;
+    gap: 12px !important;
+    padding: 14px 18px !important;
+    border: 2.5px solid #111111 !important;
+    border-radius: 14px !important;
+    box-shadow: 3px 3px 0 #111111 !important;
   }
 
-  .print-resume-header h1 {
-    font-family: 'Bricolage Grotesque', Arial, sans-serif !important;
-    font-size: 24pt !important;
-    font-weight: 800 !important;
-    line-height: 1 !important;
-    letter-spacing: -0.02em !important;
-    margin: 0 !important;
-    color: #111111 !important;
+  .print-cv-name {
+    font-size: 28pt !important;
+    line-height: 0.92 !important;
   }
 
-  .print-resume-subtitle {
+  .print-cv-tagline {
+    font-size: 8.5pt !important;
     margin-top: 4px !important;
-    font-size: 8.8pt !important;
-    font-weight: 600 !important;
-    color: #3f3f46 !important;
   }
 
-  .print-resume-contact {
-    text-align: right !important;
-    font-size: 8pt !important;
-    line-height: 1.45 !important;
-    color: #27272a !important;
-    white-space: nowrap !important;
+  .print-cv-chip {
+    font-size: 7.5pt !important;
+    padding: 3px 9px !important;
   }
 
-  .print-resume-summary {
-    margin-bottom: 13px !important;
-    padding-bottom: 10px !important;
-    border-bottom: 1px solid #d4d4d8 !important;
-  }
-
-  .print-resume-summary p {
-    font-size: 8.8pt !important;
-    color: #27272a !important;
-    margin: 3px 0 0 !important;
-  }
-
-  .print-resume-grid {
+  .print-cv-grid {
     display: grid !important;
-    grid-template-columns: 1.45fr 0.95fr !important;
-    gap: 18px !important;
+    grid-template-columns: 1.38fr 0.92fr !important;
+    gap: 16px !important;
+    margin-top: 14px !important;
     align-items: start !important;
   }
 
-  .print-resume-side {
-    border-left: 1px solid #d4d4d8 !important;
-    padding-left: 14px !important;
-  }
-
-  .print-resume-block {
-    margin-bottom: 12px !important;
-    break-inside: avoid !important;
-  }
-
-  .print-resume h2 {
-    font-family: 'Bricolage Grotesque', Arial, sans-serif !important;
-    font-size: 8.5pt !important;
-    font-weight: 800 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.08em !important;
-    color: #111111 !important;
-    border-bottom: 1px solid #111111 !important;
-    padding-bottom: 2px !important;
-    margin: 0 0 6px !important;
-  }
-
-  .print-resume-list,
-  .print-resume-bullets {
-    list-style: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  .print-resume-bullets li {
-    position: relative !important;
-    padding-left: 10px !important;
-    margin-bottom: 3.5px !important;
-    font-size: 8.4pt !important;
-    color: #18181b !important;
-  }
-
-  .print-resume-bullets li::before {
-    content: '▪' !important;
-    position: absolute !important;
-    left: 0 !important;
-    color: #111111 !important;
-    font-size: 7pt !important;
-    top: 1px !important;
-  }
-
-  .print-resume-edu-item,
-  .print-resume-proj-item {
-    margin-bottom: 7.5px !important;
-    break-inside: avoid !important;
-  }
-
-  .print-resume-row {
+  .print-cv-main,
+  .print-cv-side {
     display: flex !important;
-    justify-content: space-between !important;
-    align-items: baseline !important;
-    gap: 8px !important;
-    font-size: 8.6pt !important;
-    color: #111111 !important;
+    flex-direction: column !important;
+    gap: 11px !important;
   }
 
-  .print-resume-date {
-    font-size: 7.6pt !important;
-    font-weight: 600 !important;
-    color: #52525b !important;
-    white-space: nowrap !important;
-    font-variant-numeric: tabular-nums !important;
+  .print-cv-side > *,
+  .print-cv-main > * {
+    margin-top: 0 !important;
   }
 
-  .print-resume-muted {
-    font-size: 8pt !important;
-    color: #3f3f46 !important;
-    margin-top: 1px !important;
-  }
-
-  .print-resume-desc {
-    font-size: 7.9pt !important;
-    color: #27272a !important;
-    margin-top: 1.5px !important;
-  }
-
-  .print-resume-score {
-    font-size: 7.8pt !important;
-    font-weight: 700 !important;
-    color: #111111 !important;
-    margin-top: 1px !important;
-  }
-
-  .print-resume-tag {
-    font-size: 7.6pt !important;
-    font-weight: 500 !important;
-    color: #52525b !important;
-  }
-
-  .print-resume-meta {
-    font-size: 7.5pt !important;
-    color: #2558FF !important;
-    margin-top: 1px !important;
-  }
-
-  .print-resume-plain {
+  .print-cv-label {
     font-size: 8.5pt !important;
-    font-weight: 600 !important;
-    color: #18181b !important;
+    padding: 2px 9px !important;
+    border-width: 1.5px !important;
+    box-shadow: 2px 2px 0 #111111 !important;
   }
 
-  .print-resume-footer {
-    margin-top: 12px !important;
-    padding-top: 6px !important;
-    border-top: 1px solid #d4d4d8 !important;
+  .print-cv-text {
+    font-size: 8.3pt !important;
+    line-height: 1.35 !important;
+    margin-top: 6px !important;
+  }
+
+  .print-cv-edu-list {
+    margin-top: 7px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+  }
+
+  .print-cv-edu-list > li {
+    margin-top: 0 !important;
+  }
+
+  .print-cv-edu-card {
+    padding: 7px 10px !important;
+    border-radius: 10px !important;
+    border-width: 1.5px !important;
+    break-inside: avoid !important;
+  }
+
+  .print-cv-edu-title {
+    font-size: 8.6pt !important;
+  }
+
+  .print-cv-pill {
+    font-size: 7pt !important;
+    padding: 1px 7px !important;
+  }
+
+  .print-cv-muted {
     font-size: 7.4pt !important;
-    color: #52525b !important;
-    text-align: center !important;
+    line-height: 1.25 !important;
+  }
+
+  .print-cv-score {
+    font-size: 7pt !important;
+    padding: 1px 6px !important;
+    margin-top: 3px !important;
+  }
+
+  .print-cv-proj-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    margin-top: 7px !important;
+  }
+
+  .print-cv-proj-card {
+    padding: 6px 8px !important;
+    border-radius: 9px !important;
+    border-width: 1.5px !important;
+    break-inside: avoid !important;
+  }
+
+  .print-cv-proj-title {
+    font-size: 8pt !important;
+  }
+
+  .print-cv-proj-badge {
+    font-size: 6.5pt !important;
+    padding: 1px 5px !important;
+  }
+
+  .print-cv-skill {
+    font-size: 7.3pt !important;
+    padding: 2.5px 8px !important;
+    border-width: 1.5px !important;
+  }
+
+  .print-cv-write-card {
+    padding: 7px 9px !important;
+    border-radius: 10px !important;
+    border-width: 1.5px !important;
+    break-inside: avoid !important;
+  }
+
+  .print-cv-link {
+    font-size: 7pt !important;
+    padding: 2px 7px !important;
+  }
+
+  .print-cv-note {
+    padding: 7px 9px !important;
+    border-radius: 10px !important;
+    font-size: 6.8pt !important;
+    line-height: 1.3 !important;
   }
 }

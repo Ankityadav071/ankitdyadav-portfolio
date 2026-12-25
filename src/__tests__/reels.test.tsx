@@ -61,20 +61,19 @@ describe('EditBay', () => {
 });
 
 describe('EndCreditsCV', () => {
-  it('renders complete redacted education entries, email copy control, and print CV trigger', async () => {
+  it('renders complete redacted education entries, projects, creative writing, email copy, and print CV trigger', async () => {
     const user = userEvent.setup();
     const printSpy = vi.spyOn(window, 'print').mockImplementation(() => {});
 
     const { container } = render(<EndCreditsCV />);
 
     const schoolMatches = screen.getAllByText(/Tagore Shiksha Sadan Inter College, Hapur/i);
-    // 2 entries in on-screen CV + 2 entries in dedicated single-page A4 print resume
-    expect(schoolMatches).toHaveLength(4);
-    expect(container.querySelector('.print-resume')).toHaveTextContent(/Selected Projects/i);
-    expect(container.querySelector('.print-resume')).toHaveTextContent(/Crystal Verse/i);
-    expect(container.querySelector('.print-resume')).toHaveTextContent(/Zombieverse/i);
-    expect(screen.getAllByText(/JMS Institute of Technology/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/Government Polytechnic Ghaziabad/i).length).toBeGreaterThanOrEqual(1);
+    expect(schoolMatches).toHaveLength(2);
+    expect(container.querySelector('.print-cv-sheet')).toHaveTextContent(/Selected Projects/i);
+    expect(container.querySelector('.print-cv-sheet')).toHaveTextContent(/Crystal Verse/i);
+    expect(container.querySelector('.print-cv-sheet')).toHaveTextContent(/Zombieverse/i);
+    expect(screen.getByText(/JMS Institute of Technology/i)).toBeInTheDocument();
+    expect(screen.getByText(/Government Polytechnic Ghaziabad/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /copy email/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /print \/ save redacted cv/i }));
