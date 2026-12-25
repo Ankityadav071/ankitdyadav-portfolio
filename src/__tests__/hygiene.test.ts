@@ -38,18 +38,26 @@ describe('Portfolio data contract', () => {
     ]);
   });
 
-  it('keeps exactly Raven-App public & clickable and all 5 other repos strictly private without URLs', () => {
+  it('keeps Raven-App and album-vault public & clickable and all 4 other repos strictly private without URLs', () => {
     const publicRepos = PROJECTS.filter((p) => p.repo.visibility === 'public');
-    expect(publicRepos).toHaveLength(1);
-    expect(publicRepos[0].repo).toEqual({
-      name: 'Raven-App',
-      owner: 'Ankityadav071',
-      visibility: 'public',
-      url: 'https://github.com/Ankityadav071/Raven-App',
-    });
+    expect(publicRepos).toHaveLength(2);
+    expect(publicRepos.map((p) => p.repo)).toEqual([
+      {
+        name: 'Raven-App',
+        owner: 'Ankityadav071',
+        visibility: 'public',
+        url: 'https://github.com/Ankityadav071/Raven-App',
+      },
+      {
+        name: 'album-vault',
+        owner: 'Ankityadav071',
+        visibility: 'public',
+        url: 'https://github.com/Ankityadav071/album-vault',
+      },
+    ]);
 
     const privateRepos = PROJECTS.filter((p) => p.repo.visibility === 'private');
-    expect(privateRepos).toHaveLength(5);
+    expect(privateRepos).toHaveLength(4);
     for (const p of privateRepos) {
       expect('url' in p.repo).toBe(false);
     }

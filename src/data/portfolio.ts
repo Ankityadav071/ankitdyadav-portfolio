@@ -11,6 +11,7 @@ import logoRaven from '../assets/logos/raven.png';
 import logoReviewmyx from '../assets/logos/reviewmyx.png';
 import logoScriptshow from '../assets/logos/scriptshow.png';
 import logoCkp from '../assets/logos/ckp.png';
+import logoAlbumVault from '../assets/logos/album-vault.svg';
 
 export type ProjectStatus = 'live' | 'in-progress' | 'vault' | 'archived';
 
@@ -216,24 +217,29 @@ export const PROJECTS: Project[] = [
     title: 'Album Vault',
     tagline: 'Offline-only encrypted Android photo & video album vault with zero internet permission.',
     status: 'vault',
-    statusLabel: 'Encrypted Vault',
+    statusLabel: 'Open Source · v1.2.0',
     year: '2026',
     platform: 'Android',
-    language: 'Kotlin',
-    role: 'Creator & Builder',
+    language: 'Kotlin · Compose',
+    role: 'Solo Creator & Builder',
     synopsis:
-      'A privacy-first local vault built in Kotlin for keeping photos and videos encrypted directly on-device. Engineered without any internet permission so nothing ever leaves the phone.',
+      'A privacy-first, zero-internet-permission Android photo and video vault built with Kotlin, Jetpack Compose, and Media3 — featuring real AES-256-GCM encryption, biometric unlock, and an Apple Liquid Glass × OLED interface.',
     highlights: [
-      '100% offline architecture — zero internet permission requested',
-      'Encrypted local storage for photo and video albums',
-      'Native Android Kotlin project (private repository)',
+      'Zero network permissions enforced by automated Gradle manifest audits',
+      'AES-256-GCM encryption & 64 KB chunked AEAD streaming (Media3) with zero temp/cache writes',
+      'PIN (PBKDF2-HMAC-SHA256) + optional BIOMETRIC_STRONG unlock & FLAG_SECURE screen protection',
+      'Offline .vaultbackup encrypted archives with SHA-256 verification & full album restore',
+      'Signed v1.2.0 release APK on the repo’s apk-builds branch',
     ],
     posterImage: posterVaultImg,
     posterAlt: 'Brushed dark titanium vault lock dial illuminated by silver rim light',
+    logoImage: logoAlbumVault,
+    logoAlt: 'Album Vault official logo',
     repo: {
       name: 'album-vault',
       owner: 'Ankityadav071',
-      visibility: 'private',
+      visibility: 'public',
+      url: 'https://github.com/Ankityadav071/album-vault',
     },
   },
   {

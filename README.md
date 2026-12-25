@@ -18,7 +18,7 @@ Personal creative portfolio repository for **Ankit Yadav** — aspiring filmmake
 | **ReviewMyX** | Live | [reviewmyx.vercel.app](https://reviewmyx.vercel.app/) | `Ankityadav071/ReviewMyX` (Private Repo) |
 | **ScriptShow** | Live | [scriptshow.qzz.io](https://scriptshow.qzz.io/) | `Ankityadav071/scriptshow` (Private Repo) |
 | **Drishya (दृश्य)** | In Production (Kotlin · Android) | — | `Ankityadav071/drishya` (Private Repo) |
-| **Album Vault** | Encrypted Offline Vault (Kotlin · Android) | — | `Ankityadav071/album-vault` (Private Repo) |
+| **Album Vault** | Open Source (`v1.2.0` · Kotlin · Android) | — | [Ankityadav071/album-vault](https://github.com/Ankityadav071/album-vault) (Public) |
 | **Cinema Ki Pathshala (सिनेमा की पाठशाला)** | Archived / Defunct (no longer maintained) | [cinemakipathsala.indevs.in](https://cinemakipathsala.indevs.in/) *(archive)* | `Ankityadav071/Cinemakipathsala` (Private Repo) |
 
 ## Creative & Writers' Room
