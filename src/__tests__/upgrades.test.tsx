@@ -74,4 +74,47 @@ describe('Interactive Neo-Pop upgrades', () => {
     await user.click(screen.getByRole('button', { name: /open menu/i }));
     expect(screen.getByRole('link', { name: /say hi · email me/i })).toBeInTheDocument();
   });
+
+  it('opens Ctrl+K Quick Jump palette, filters commands, and opens a project dossier directly', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: /open quick jump palette/i }));
+    const search = await screen.findByRole('textbox', { name: /search quick jump commands/i });
+
+    await user.type(search, 'album vault');
+    await user.keyboard('{Enter}');
+
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByRole('heading', { name: /album vault/i })).toBeInTheDocument();
+  });
+
+  it('toggles Edit Bay Auto-Jam and tempo button cleanly', async () => {
+    const user = userEvent.setup();
+    render(<EditBay />);
+
+    const jamBtn = screen.getByRole('button', { name: /auto-jam/i });
+    await user.click(jamBtn);
+    expect(screen.getByRole('button', { name: /stop jam/i })).toHaveAttribute('aria-pressed', 'true');
+
+    const tempoBtn = screen.getByRole('button', { name: /toggle jam tempo/i });
+    expect(tempoBtn).toHaveTextContent(/chill 1×/i);
+    await user.click(tempoBtn);
+    expect(tempoBtn).toHaveTextContent(/hype 2×/i);
+
+    await user.click(screen.getByRole('button', { name: /stop jam/i }));
+  });
+
+  it('renders live Hapur clock and switches interactive genres and artist notes', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(screen.getByText(/Hapur ·/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Thriller' }));
+    expect(await screen.findByText(/Tight pacing, twists, and zero wasted scenes/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Anirudh' }));
+    expect(await screen.findByText(/Big-screen adrenaline/i)).toBeInTheDocument();
+  });
 });

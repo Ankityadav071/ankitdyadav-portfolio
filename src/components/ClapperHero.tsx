@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDownRight, RotateCcw, Sparkles } from 'lucide-react';
 import { HERO_ART } from '../data/portfolio';
 import { useSfx } from '../utils/sfx';
+import { LiveClock } from './LiveClock';
 
 const DRAGGABLE_STICKERS = [
   { id: 'vibecoder', text: 'VIBECODER', bg: 'bg-[var(--lime)] text-[var(--ink)]', rotate: -8, pos: 'top-8 left-[3%]' },
@@ -53,6 +54,7 @@ function getVibeMessage(count: number): string {
 
 export function ClapperHero() {
   const dragBoundsRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
   const [sparks, setSparks] = useState(0);
   const [burstKey, setBurstKey] = useState(0);
   const [stickerEpoch, setStickerEpoch] = useState(0);
@@ -63,6 +65,13 @@ export function ClapperHero() {
       : false
   );
   const { play } = useSfx();
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const polaroidY = useTransform(scrollYProgress, [0, 1], [0, -44]);
+  const polaroidRotate = useTransform(scrollYProgress, [0, 1], [-1.5, 1.5]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
@@ -90,7 +99,11 @@ export function ClapperHero() {
   }
 
   return (
-    <header id="top" className="no-print dot-paper relative overflow-x-clip pt-24 pb-8 sm:pt-28">
+    <header
+      id="top"
+      ref={heroRef}
+      className="no-print dot-paper relative overflow-x-clip pt-24 pb-8 sm:pt-28"
+    >
       <div
         ref={dragBoundsRef}
         className="relative mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-14 md:py-16"
@@ -128,8 +141,8 @@ export function ClapperHero() {
 
         {/* Centerpiece bold Neo-Pop hero layout */}
         <div className="relative z-10 mx-auto max-w-4xl text-center">
-          {/* Live "Now Building" badge + sticker hint */}
-          <div className="mb-5 flex flex-wrap items-center justify-center gap-3">
+          {/* Live "Now Building" badge + Live Hapur Clock + sticker hint */}
+          <div className="mb-5 flex flex-wrap items-center justify-center gap-2.5">
             <span className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--ink)] bg-[var(--mint)] px-3.5 py-1 text-xs font-extrabold text-[var(--ink)] pop-shadow-sm">
               <span
                 aria-hidden="true"
@@ -137,6 +150,7 @@ export function ClapperHero() {
               />
               Currently building Drishya (Kotlin)
             </span>
+            <LiveClock />
             <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[var(--ink)] bg-[var(--sun)] px-3.5 py-1 font-hand text-lg font-bold text-[var(--ink)] pop-shadow-sm -rotate-1">
               <span>grab &amp; toss the stickers</span>
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -260,10 +274,11 @@ export function ClapperHero() {
             ))}
           </div>
 
-          {/* Taped Polaroid-style cinema snapshot */}
+          {/* Taped Polaroid-style cinema snapshot with subtle scroll-linked parallax */}
           <motion.div
-            initial={{ opacity: 0, y: 18, rotate: -1 }}
-            animate={{ opacity: 1, y: 0, rotate: -1.5 }}
+            style={{ y: polaroidY, rotate: polaroidRotate }}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
             whileHover={{ rotate: 0, scale: 1.01 }}
             transition={{ type: 'spring', stiffness: 260, damping: 22 }}
             className="pop-shadow-lg relative mx-auto mt-12 max-w-2xl rounded-2xl border-[3px] border-[var(--ink)] bg-white p-3 sm:p-4"

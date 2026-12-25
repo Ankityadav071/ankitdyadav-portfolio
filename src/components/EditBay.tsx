@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Instagram, Pause, Play, Scissors, Shuffle, Sparkles } from 'lucide-react';
+import { Instagram, Pause, Play, Radio, Scissors, Shuffle, Sparkles } from 'lucide-react';
 import { EDIT_BAY } from '../data/portfolio';
 import { type SoundKind, useSfx } from '../utils/sfx';
 
@@ -24,9 +24,25 @@ const PAD_META = [
 
 export function EditBay() {
   const [isPlaying, setIsPlaying] = useState(true);
+  const [autoJam, setAutoJam] = useState(false);
+  const [tempo, setTempo] = useState<'chill' | 'hype'>('chill');
   const [activeBeat, setActiveBeat] = useState(0);
   const [hitCount, setHitCount] = useState(0);
   const { play } = useSfx();
+
+  useEffect(() => {
+    if (!autoJam) return;
+    const ms = tempo === 'hype' ? 420 : 820;
+    const timer = window.setInterval(() => {
+      setActiveBeat((prev) => {
+        const next = (prev + 1) % EDIT_BAY.markers.length;
+        play(`beat${next}` as SoundKind);
+        return next;
+      });
+      setHitCount((prev) => prev + 1);
+    }, ms);
+    return () => window.clearInterval(timer);
+  }, [autoJam, tempo, play]);
 
   function triggerBeat(idx: number) {
     setActiveBeat(idx);
@@ -106,7 +122,38 @@ export function EditBay() {
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  play('pop');
+                  setAutoJam((prev) => !prev);
+                }}
+                aria-pressed={autoJam}
+                className={`pop-btn inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-[var(--ink)] px-3.5 py-2 text-xs font-extrabold ${
+                  autoJam
+                    ? 'bg-[var(--coral)] text-white'
+                    : 'bg-white text-[var(--ink)] hover:bg-[var(--sun)]'
+                }`}
+              >
+                <Radio className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{autoJam ? 'Stop Jam' : 'Auto-Jam'}</span>
+              </button>
+
+              {autoJam && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    play('pop');
+                    setTempo((prev) => (prev === 'chill' ? 'hype' : 'chill'));
+                  }}
+                  aria-label="Toggle jam tempo"
+                  className="pop-btn cursor-pointer rounded-full border-2 border-[var(--ink)] bg-[var(--grape)] px-3 py-2 text-xs font-extrabold text-white"
+                >
+                  {tempo === 'hype' ? 'Hype 2×' : 'Chill 1×'}
+                </button>
+              )}
+
               <button
                 type="button"
                 onClick={handleShuffle}
@@ -164,9 +211,9 @@ export function EditBay() {
             </AnimatePresence>
           </div>
 
-          {/* Animated scrubber bar synced with selected beat fallback */}
+          {/* Animated scrubber bar synced with Auto-Jam / paused beat */}
           <div className="relative mt-6 h-4 w-full overflow-hidden rounded-full border-2 border-[var(--ink)] bg-[var(--chalk-soft)]">
-            {isPlaying ? (
+            {isPlaying && !autoJam ? (
               <span
                 aria-hidden="true"
                 className="scrubber-active absolute top-0 bottom-0 w-3 rounded-full border-r-2 border-[var(--ink)] bg-[var(--coral)]"

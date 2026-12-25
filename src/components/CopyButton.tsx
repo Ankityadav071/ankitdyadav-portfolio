@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { useSfx } from '../utils/sfx';
+import { useToast } from '../utils/toast';
 
 interface CopyButtonProps {
   value: string;
@@ -17,6 +18,7 @@ export function CopyButton({
 }: CopyButtonProps) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'fallback'>('idle');
   const { play } = useSfx();
+  const { notify } = useToast();
 
   useEffect(() => {
     if (status === 'idle') return;
@@ -32,6 +34,7 @@ export function CopyButton({
       await navigator.clipboard.writeText(value);
       setStatus('copied');
       play('copy');
+      notify(`Copied "${value}"`, 'lime');
     } catch {
       setStatus('fallback');
     }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -14,6 +14,11 @@ import { ProductionSlateModal } from './ProductionSlateModal';
 
 type FilterValue = 'all' | ProjectStatus;
 type ViewMode = 'grid' | 'list';
+
+interface ScreeningRoomProps {
+  requestedProjectId?: string | null;
+  onClearRequestedProject?: () => void;
+}
 
 const FILTERS: { value: FilterValue; label: string; color: string }[] = [
   { value: 'all', label: 'All', color: 'bg-[var(--lime)]' },
@@ -32,11 +37,21 @@ const CARD_THEME: Record<string, { bg: string; badge: string; tilt: string }> = 
   'cinema-ki-pathshala': { bg: 'bg-[var(--chalk-soft)]', badge: 'bg-[var(--tomato)] text-white', tilt: 'lg:rotate-1' },
 };
 
-export function ScreeningRoom() {
+export function ScreeningRoom({
+  requestedProjectId,
+  onClearRequestedProject,
+}: ScreeningRoomProps = {}) {
   const [filter, setFilter] = useState<FilterValue>('all');
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const { play } = useSfx();
+
+  useEffect(() => {
+    if (!requestedProjectId) return;
+    setFilter('all');
+    setSelectedId(requestedProjectId);
+    onClearRequestedProject?.();
+  }, [requestedProjectId, onClearRequestedProject]);
 
   const visibleProjects =
     filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.status === filter);

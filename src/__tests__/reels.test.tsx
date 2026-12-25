@@ -38,9 +38,9 @@ describe('CinephileDesk', () => {
     expect(screen.getByText('Horror')).toBeInTheDocument();
     expect(screen.getByText('Thriller')).toBeInTheDocument();
     expect(screen.getByText('Indie Wholesome Movies')).toBeInTheDocument();
-    expect(screen.getByText('Sai Abhyankkar')).toBeInTheDocument();
-    expect(screen.getByText('Anirudh')).toBeInTheDocument();
-    expect(screen.getByText('The Local Train')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Sai Abhyankkar' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Anirudh' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'The Local Train' })).toBeInTheDocument();
   });
 });
 

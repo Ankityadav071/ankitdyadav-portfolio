@@ -41,3 +41,7 @@ if (!('IntersectionObserver' in window)) {
     value: MockIntersectionObserver,
   });
 }
+
+if (!Element.prototype.scrollIntoView) {
+  Element.prototype.scrollIntoView = vi.fn();
+}
