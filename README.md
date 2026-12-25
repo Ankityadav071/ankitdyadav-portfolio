@@ -1,4 +1,8 @@
-# Ankit Yadav — The Director's Cutting Room
+# Ankit Yadav — Creative Portfolio Playground
+
+![Ankit Yadav Portfolio Preview](./public/og-image.jpg)
+
+**Live Site:** https://ankityadav071.github.io/ankitdyadav-portfolio/
 
 Personal creative portfolio repository for **Ankit Yadav** — aspiring filmmaker, scriptwriter (co-writer of draft universes *Crystal Verse* & *Zombieverse*), vibecoder, cinephile, meme editor (`@ankitd.yadav`), and Civil Engineering student from **Hapur, India**.
 
