@@ -1,0 +1,75 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+import { CinephileDesk } from '../components/CinephileDesk';
+import { EditBay } from '../components/EditBay';
+import { EndCreditsCV } from '../components/EndCreditsCV';
+import { WritersRoom } from '../components/WritersRoom';
+
+describe('WritersRoom', () => {
+  it('switches between Crystal Verse and Zombieverse brass-brad screenplay dossiers', async () => {
+    const user = userEvent.setup();
+    render(<WritersRoom />);
+
+    expect(screen.getByText('INT. WRITERS’ ROOM — LATE NIGHT')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('tab', { name: /zombieverse/i }));
+    expect(await screen.findByText('EXT. OPEN DRAFT — DUSK')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('tab', { name: /crystal verse/i }));
+    expect(await screen.findByText('INT. WRITERS’ ROOM — LATE NIGHT')).toBeInTheDocument();
+  });
+});
+
+describe('CinephileDesk', () => {
+  it('links Letterboxd AnkitDyadav and exposes copyable Moctale ID ankitdyadav', () => {
+    render(<CinephileDesk />);
+
+    expect(screen.getByRole('link', { name: /open letterboxd/i })).toHaveAttribute(
+      'href',
+      'https://letterboxd.com/AnkitDyadav/'
+    );
+    expect(screen.getByText('ankitdyadav')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /copy moctale id/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /visit moctale/i })).toHaveAttribute(
+      'href',
+      'https://www.moctale.in/'
+    );
+  });
+});
+
+describe('EditBay', () => {
+  it('links @ankitd.yadav Instagram page and toggles playhead pause/play', async () => {
+    const user = userEvent.setup();
+    render(<EditBay />);
+
+    expect(screen.getByRole('link', { name: /@ankitd\.yadav/i })).toHaveAttribute(
+      'href',
+      'https://instagram.com/ankitd.yadav'
+    );
+
+    const toggle = screen.getByRole('button', { name: /pause timeline/i });
+    await user.click(toggle);
+    expect(screen.getByRole('button', { name: /play timeline/i })).toBeInTheDocument();
+  });
+});
+
+describe('EndCreditsCV', () => {
+  it('renders complete redacted education entries, email copy control, and print CV trigger', async () => {
+    const user = userEvent.setup();
+    const printSpy = vi.spyOn(window, 'print').mockImplementation(() => {});
+
+    render(<EndCreditsCV />);
+
+    const schoolMatches = screen.getAllByText(/Tagore Shiksha Sadan Inter College, Hapur/i);
+    expect(schoolMatches).toHaveLength(2);
+    expect(screen.getByText(/JMS Institute of Technology/i)).toBeInTheDocument();
+    expect(screen.getByText(/Government Polytechnic Ghaziabad/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /copy email/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /print \/ save redacted cv/i }));
+    expect(printSpy).toHaveBeenCalledTimes(1);
+
+    printSpy.mockRestore();
+  });
+});
