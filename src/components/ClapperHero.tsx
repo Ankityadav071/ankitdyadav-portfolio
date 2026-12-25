@@ -89,8 +89,7 @@ export function ClapperHero() {
             &amp;{' '}
             <span className="rounded-md bg-[var(--coral)]/25 px-1.5 font-bold text-[var(--ink)]">
               Zombieverse
-            </span>
-            , vibecoder shipping web &amp; Android apps, meme editor at{' '}
+            </span>, vibecoder shipping web &amp; Android apps, meme editor at{' '}
             <strong className="text-[var(--ink)]">@ankitd.yadav</strong>, and Civil Eng student in
             Hapur.
           </motion.p>
