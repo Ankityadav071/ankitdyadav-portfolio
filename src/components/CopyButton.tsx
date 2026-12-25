@@ -11,7 +11,7 @@ interface CopyButtonProps {
 export function CopyButton({
   value,
   label,
-  variant = 'dark',
+  variant = 'paper',
   className = '',
 }: CopyButtonProps) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'fallback'>('idle');
@@ -34,27 +34,31 @@ export function CopyButton({
     }
   }
 
-  const tone =
-    variant === 'paper'
-      ? 'text-[var(--ink)] border-b border-[var(--ink)]/35 hover:border-[var(--crimson)] hover:text-[var(--crimson)]'
-      : 'text-[var(--paper)] border-b border-[var(--paper)]/35 hover:border-[var(--crimson)] hover:text-[#F48A81]';
+  const idleTone =
+    variant === 'dark'
+      ? 'bg-[var(--chalk)] text-[var(--ink)] border-[var(--ink)] hover:bg-[var(--lime)]'
+      : 'bg-[var(--sun)] text-[var(--ink)] border-[var(--ink)] hover:bg-[var(--lime)]';
 
   return (
-    <div className={`inline-flex flex-wrap items-center gap-3 ${className}`}>
+    <div className={`inline-flex flex-wrap items-center gap-2 ${className}`}>
       <button
         type="button"
         onClick={handleCopy}
         aria-label={label}
-        className={`inline-flex cursor-pointer items-center gap-1.5 pb-0.5 text-xs font-medium transition-colors ${tone}`}
+        className={`pop-btn inline-flex cursor-pointer items-center gap-2 rounded-full border-2 px-4 py-2 text-xs font-bold transition-colors ${
+          status === 'copied'
+            ? 'border-[var(--ink)] bg-[var(--mint)] text-[var(--ink)]'
+            : idleTone
+        }`}
       >
         {status === 'copied' ? (
           <>
-            <Check className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Copied</span>
+            <Check className="h-3.5 w-3.5 stroke-[2.6]" aria-hidden="true" />
+            <span>Copied!</span>
           </>
         ) : (
           <>
-            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+            <Copy className="h-3.5 w-3.5 stroke-[2.4]" aria-hidden="true" />
             <span>{label}</span>
           </>
         )}
@@ -62,9 +66,7 @@ export function CopyButton({
       {status === 'fallback' && (
         <span
           role="status"
-          className={`text-xs ${
-            variant === 'paper' ? 'text-[#8C1D15]' : 'text-[#F49A92]'
-          }`}
+          className="rounded-md border-2 border-[var(--ink)] bg-[var(--chalk)] px-2 py-0.5 text-xs font-bold text-[var(--tomato)]"
         >
           Copy manually: {value}
         </span>

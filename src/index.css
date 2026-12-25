@@ -1,99 +1,138 @@
 @import "tailwindcss";
 
 :root {
-  --void: #070708;
-  --surface: #0F0F12;
-  --surface-elevated: #17171B;
-  --paper: #F4F1EB;
-  --paper-deep: #EAE5DB;
-  --ink: #121110;
-  --ink-soft: #54504A;
-  --crimson: #D42B1E;
-  --crimson-soft: rgba(212, 43, 30, 0.14);
-  --silver: #B8B3AA;
-  --emerald-live: #68C890;
-  --hairline: rgba(244, 241, 235, 0.14);
-  --hairline-strong: rgba(244, 241, 235, 0.28);
-  --hairline-dark: rgba(18, 17, 16, 0.14);
-  --hairline-dark-strong: rgba(18, 17, 16, 0.3);
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-script: 'Courier Prime', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --chalk: #FFFBF0;
+  --chalk-soft: #F7F1E1;
+  --ink: #111111;
+  --ink-muted: #45413C;
+  --lime: #C6FF3D;
+  --cobalt: #2558FF;
+  --coral: #FF4D8D;
+  --sun: #FFD233;
+  --grape: #8B5CF6;
+  --tomato: #FF3B30;
+  --mint: #3DE39C;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --font-script: 'Courier Prime', ui-monospace, monospace;
 }
 
 @layer base {
   html {
-    background-color: var(--void);
-    color: var(--paper);
-    font-family: var(--font-sans);
+    background-color: var(--chalk);
+    color: var(--ink);
+    font-family: var(--font-body);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scrollbar-color: rgba(244, 241, 235, 0.22) var(--void);
+    scrollbar-color: var(--ink) var(--lime);
     scrollbar-width: thin;
   }
 
   body {
-    background-color: var(--void);
-    color: var(--paper);
+    background-color: var(--chalk);
+    color: var(--ink);
     overflow-x: hidden;
     min-height: 100vh;
   }
 
   ::selection {
-    background-color: var(--crimson);
-    color: var(--paper);
+    background-color: var(--lime);
+    color: var(--ink);
   }
 
   :focus-visible {
-    outline: 1.5px solid var(--crimson);
-    outline-offset: 4px;
+    outline: 3px solid var(--cobalt);
+    outline-offset: 3px;
   }
 }
 
-.font-serif-display {
-  font-family: var(--font-serif);
+.font-display {
+  font-family: var(--font-display);
 }
 
 .font-body {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
 }
 
 .font-script {
   font-family: var(--font-script);
 }
 
-/* Ultra-subtle organic 35mm film grain */
-.film-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 240px 240px;
+/* Tactile dot-grid sketchbook background */
+.dot-paper {
+  background-color: var(--chalk);
+  background-image: radial-gradient(rgba(17, 17, 17, 0.16) 1.3px, transparent 1.3px);
+  background-size: 24px 24px;
 }
 
-/* Soft slow theatrical Ken Burns drift on hero still */
-@keyframes cinema-drift {
-  0% {
-    transform: scale(1.04) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: scale(1.09) translate3d(-0.6%, -0.5%, 0);
-  }
-  100% {
-    transform: scale(1.04) translate3d(0, 0, 0);
-  }
+.dot-paper-yellow {
+  background-color: var(--sun);
+  background-image: radial-gradient(rgba(17, 17, 17, 0.15) 1.3px, transparent 1.3px);
+  background-size: 24px 24px;
 }
 
-.hero-drift {
-  animation: cinema-drift 28s ease-in-out infinite;
+.dot-paper-cobalt {
+  background-color: var(--cobalt);
+  background-image: radial-gradient(rgba(255, 251, 240, 0.18) 1.3px, transparent 1.3px);
+  background-size: 24px 24px;
 }
 
-/* Smooth kinetic marquee for Edit Bay */
-@keyframes reel-marquee {
+.dot-paper-coral {
+  background-color: var(--coral);
+  background-image: radial-gradient(rgba(17, 17, 17, 0.15) 1.3px, transparent 1.3px);
+  background-size: 24px 24px;
+}
+
+/* Crisp Neo-Pop sticker card shadows */
+.pop-shadow {
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.pop-shadow-lg {
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+.pop-shadow-sm {
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.pop-press {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pop-press:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.pop-press:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.pop-btn {
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.pop-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.pop-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* Kinetic marquee ribbons */
+@keyframes tape-marquee {
   from {
     transform: translateX(0);
   }
@@ -105,43 +144,48 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: reel-marquee 30s linear infinite;
+  animation: tape-marquee 20s linear infinite;
+}
+
+.marquee-reverse {
+  animation-direction: reverse;
+  animation-duration: 24s;
 }
 
 .marquee-paused {
   animation-play-state: paused;
 }
 
-/* Razor-thin playhead sweep */
+/* Playful spin for decorative star badge */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: slow-spin 16s linear infinite;
+}
+
+/* Playhead sweep */
 @keyframes scrubber-sweep {
   0% {
-    left: 0%;
+    left: 2%;
   }
   100% {
-    left: 100%;
+    left: 97%;
   }
 }
 
 .scrubber-active {
-  animation: scrubber-sweep 8s linear infinite;
+  animation: scrubber-sweep 6s linear infinite;
 }
 
 .scrubber-paused {
   animation-play-state: paused;
-}
-
-/* Subtle tally light pulse */
-@keyframes tally-pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-
-.tally-dot {
-  animation: tally-pulse 2.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -149,42 +193,42 @@
     scroll-behavior: auto;
   }
 
-  .hero-drift,
   .marquee-track,
-  .scrubber-active,
-  .tally-dot {
+  .spin-slow,
+  .scrubber-active {
     animation: none !important;
   }
 }
 
-/* Crisp Swiss-editorial print stylesheet for redacted CV */
+/* Clean crisp A4 print stylesheet for redacted CV */
 @media print {
   @page {
     size: A4;
-    margin: 15mm;
+    margin: 14mm;
   }
 
   html,
   body {
     background: #ffffff !important;
-    color: #121110 !important;
+    color: #111111 !important;
     font-size: 10pt;
   }
 
-  .film-grain,
   .no-print {
     display: none !important;
   }
 
   .print-cv-root {
     background: #ffffff !important;
-    color: #121110 !important;
+    background-image: none !important;
     padding: 0 !important;
-    margin: 0 !important;
   }
 
-  .print-cv-inner {
-    padding: 0 !important;
-    max-width: 100% !important;
+  .print-cv-sheet {
+    box-shadow: none !important;
+    border: 1.5px solid #111111 !important;
+    background: #ffffff !important;
+    border-radius: 0 !important;
+    padding: 18px !important;
   }
 }

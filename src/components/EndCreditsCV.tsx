@@ -8,6 +8,14 @@ import {
 } from '../data/portfolio';
 import { CopyButton } from './CopyButton';
 
+const SKILL_PILLS = [
+  'bg-[var(--lime)]',
+  'bg-[var(--sun)]',
+  'bg-[var(--mint)]',
+  'bg-[var(--coral)] text-white',
+  'bg-[var(--cobalt)] text-white',
+];
+
 export function EndCreditsCV() {
   function handlePrint() {
     window.print();
@@ -17,158 +25,178 @@ export function EndCreditsCV() {
     <>
       <section
         id="end-credits"
-        className="print-cv-root bg-[var(--paper)] py-24 text-[var(--ink)] md:py-36"
+        className="print-cv-root dot-paper py-20 text-[var(--ink)] md:py-28"
       >
-        <div className="print-cv-inner mx-auto max-w-[1440px] px-6 sm:px-10 md:px-14">
-          {/* Open full-bleed Swiss editorial CV header */}
-          <div className="flex flex-col justify-between gap-8 border-b border-[var(--ink)] pb-10 lg:flex-row lg:items-end">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="no-print mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
-              <h2 className="font-serif-display text-[clamp(3.4rem,8vw,6.2rem)] leading-[0.88] font-light tracking-[-0.025em] text-[var(--ink)]">
-                {CV_PROFILE.name}
+              <span className="inline-block rotate-1 rounded-full border-2 border-[var(--ink)] bg-[var(--mint)] px-4 py-1 font-hand text-xl font-bold pop-shadow-sm">
+                the serious-ish part
+              </span>
+              <h2 className="font-display mt-3 text-[clamp(3rem,7vw,5rem)] leading-[0.92] font-extrabold tracking-[-0.03em]">
+                My CV
               </h2>
-              <p className="mt-4 max-w-[60ch] text-sm font-normal text-[var(--ink-soft)] sm:text-base">
-                {CV_PROFILE.tagline}
-              </p>
             </div>
 
-            <div className="flex flex-col items-start gap-3 lg:items-end">
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[var(--ink)]">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[var(--crimson)]" aria-hidden="true" />
-                  {CV_PROFILE.location}
-                </span>
-                <a
-                  href={`mailto:${CV_PROFILE.email}`}
-                  className="inline-flex items-center gap-1.5 border-b border-[var(--ink)]/35 pb-0.5 transition-colors hover:border-[var(--crimson)] hover:text-[var(--crimson)]"
-                >
-                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{CV_PROFILE.email}</span>
-                </a>
-              </div>
-
-              <div className="no-print flex flex-wrap items-center gap-6 pt-1">
-                <CopyButton
-                  value={CV_PROFILE.email}
-                  label="Copy email"
-                  variant="paper"
-                />
-                <button
-                  type="button"
-                  onClick={handlePrint}
-                  className="inline-flex cursor-pointer items-center gap-1.5 border-b border-[var(--ink)] pb-0.5 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--crimson)] hover:text-[var(--crimson)]"
-                >
-                  <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Print / Save Redacted CV</span>
-                </button>
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={handlePrint}
+              className="pop-btn inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border-[3px] border-[var(--ink)] bg-[var(--lime)] px-5 py-3 text-sm font-extrabold text-[var(--ink)]"
+            >
+              <Printer className="h-4 w-4" aria-hidden="true" />
+              <span>Print / Save Redacted CV</span>
+            </button>
           </div>
 
-          {/* Asymmetric 2-column open layout */}
-          <div className="mt-14 grid gap-16 lg:grid-cols-12">
-            {/* Profile + Education */}
-            <div className="lg:col-span-7">
-              <h3 className="font-serif-display text-3xl font-normal italic text-[var(--ink)]">
-                Profile
-              </h3>
-              <p className="mt-4 max-w-[66ch] text-base leading-relaxed text-[var(--ink-soft)]">
-                {CV_PROFILE.summary}
-              </p>
+          <div className="print-cv-sheet pop-shadow-lg rounded-3xl border-[3px] border-[var(--ink)] bg-white p-6 sm:p-10 md:p-12">
+            <div className="flex flex-col justify-between gap-6 border-b-[3px] border-[var(--ink)] pb-8 md:flex-row md:items-end">
+              <div>
+                <h3 className="font-display text-5xl leading-[0.9] font-extrabold sm:text-6xl">
+                  {CV_PROFILE.name}
+                </h3>
+                <p className="mt-2.5 text-sm font-bold text-[var(--ink-muted)] sm:text-base">
+                  {CV_PROFILE.tagline}
+                </p>
+              </div>
 
-              <h3 className="font-serif-display mt-14 text-3xl font-normal italic text-[var(--ink)]">
-                Education
-              </h3>
-              <ol className="mt-5 divide-y divide-[var(--hairline-dark)] border-t border-[var(--hairline-dark)]">
-                {EDUCATION.map((edu) => (
-                  <li
-                    key={`${edu.degree}-${edu.period}`}
-                    className="grid gap-2 py-6 sm:grid-cols-12 sm:items-baseline"
+              <div className="flex flex-col items-start gap-2.5 md:items-end">
+                <span className="inline-flex items-center gap-1.5 text-sm font-bold">
+                  <MapPin className="h-4 w-4 text-[var(--coral)]" aria-hidden="true" />
+                  {CV_PROFILE.location}
+                </span>
+                <div className="flex flex-wrap items-center gap-3 md:justify-end">
+                  <a
+                    href={`mailto:${CV_PROFILE.email}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-extrabold underline decoration-[var(--cobalt)] decoration-2 underline-offset-4 hover:text-[var(--cobalt)]"
                   >
-                    <span className="text-xs tabular-nums text-[var(--ink-soft)] sm:col-span-3">
-                      {edu.period}
-                    </span>
-                    <div className="sm:col-span-9">
-                      <p className="text-base font-semibold text-[var(--ink)]">{edu.degree}</p>
-                      <p className="mt-1 text-sm text-[var(--ink-soft)]">{edu.institution}</p>
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    <span>{CV_PROFILE.email}</span>
+                  </a>
+                  <CopyButton
+                    value={CV_PROFILE.email}
+                    label="Copy email"
+                    variant="paper"
+                    className="no-print"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 grid gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <h4 className="inline-block rounded-lg border-2 border-[var(--ink)] bg-[var(--sun)] px-3 py-1 font-display text-sm font-extrabold">
+                  Profile
+                </h4>
+                <p className="mt-3 max-w-[65ch] text-sm leading-relaxed font-medium text-[var(--ink)]/90 sm:text-base">
+                  {CV_PROFILE.summary}
+                </p>
+
+                <h4 className="mt-9 inline-block rounded-lg border-2 border-[var(--ink)] bg-[var(--lime)] px-3 py-1 font-display text-sm font-extrabold">
+                  Education
+                </h4>
+                <ol className="mt-4 space-y-4">
+                  {EDUCATION.map((edu) => (
+                    <li
+                      key={`${edu.degree}-${edu.period}`}
+                      className="rounded-2xl border-2 border-[var(--ink)] bg-[var(--chalk)] p-4"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <p className="text-base font-extrabold">{edu.degree}</p>
+                        <span className="rounded-full border border-[var(--ink)] bg-white px-2.5 py-0.5 text-xs font-bold tabular-nums">
+                          {edu.period}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-sm font-medium text-[var(--ink-muted)]">
+                        {edu.institution}
+                      </p>
                       {edu.university && (
-                        <p className="mt-0.5 text-xs text-[var(--ink-soft)]">{edu.university}</p>
+                        <p className="text-xs font-medium text-[var(--ink-muted)]">
+                          {edu.university}
+                        </p>
                       )}
                       {(edu.score || edu.status) && (
-                        <p className="mt-2 text-xs font-medium tabular-nums text-[var(--crimson)]">
+                        <p className="mt-2 inline-block rounded-md border border-[var(--ink)] bg-[var(--sun)] px-2 py-0.5 text-xs font-extrabold tabular-nums">
                           {edu.score ?? edu.status}
                         </p>
                       )}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            {/* Skills & Languages */}
-            <div className="space-y-12 lg:col-span-5 lg:border-l lg:border-[var(--hairline-dark)] lg:pl-12">
-              <div>
-                <h3 className="font-serif-display text-3xl font-normal italic text-[var(--ink)]">
-                  Technical &amp; Creative Skills
-                </h3>
-                <ul className="mt-5 divide-y divide-[var(--hairline-dark)] border-t border-[var(--hairline-dark)] text-sm text-[var(--ink)]">
-                  {SKILLS.technical.map((skill) => (
-                    <li key={skill} className="py-3">
-                      {skill}
                     </li>
                   ))}
-                </ul>
+                </ol>
               </div>
 
-              <div>
-                <h3 className="font-serif-display text-3xl font-normal italic text-[var(--ink)]">
-                  Professional Skills
-                </h3>
-                <ul className="mt-5 divide-y divide-[var(--hairline-dark)] border-t border-[var(--hairline-dark)] text-sm text-[var(--ink)]">
-                  {SKILLS.professional.map((skill) => (
-                    <li key={skill} className="py-3">
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <div className="space-y-8 lg:col-span-5">
+                <div>
+                  <h4 className="inline-block rounded-lg border-2 border-[var(--ink)] bg-[var(--coral)] px-3 py-1 font-display text-sm font-extrabold text-white">
+                    Technical &amp; Creative Skills
+                  </h4>
+                  <div className="mt-4 flex flex-wrap gap-2.5">
+                    {SKILLS.technical.map((skill, idx) => (
+                      <span
+                        key={skill}
+                        className={`rounded-full border-2 border-[var(--ink)] px-3.5 py-1.5 text-xs font-extrabold ${
+                          SKILL_PILLS[idx % SKILL_PILLS.length]
+                        }`}
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
 
-              <div>
-                <h3 className="font-serif-display text-3xl font-normal italic text-[var(--ink)]">
-                  Languages
-                </h3>
-                <p className="mt-4 text-sm text-[var(--ink)]">{LANGUAGES.join(' · ')}</p>
-              </div>
+                <div>
+                  <h4 className="inline-block rounded-lg border-2 border-[var(--ink)] bg-[var(--cobalt)] px-3 py-1 font-display text-sm font-extrabold text-white">
+                    Professional Skills
+                  </h4>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {SKILLS.professional.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-full border-2 border-[var(--ink)] bg-[var(--chalk)] px-3.5 py-1.5 text-xs font-bold"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
 
-              <p className="border-t border-[var(--hairline-dark)] pt-5 text-xs leading-relaxed text-[var(--ink-soft)]">
-                Public-safe edition — private personal details and direct contact identifiers are
-                intentionally omitted. Reach out via {CV_PROFILE.email} for collaborations or full
-                CV requests.
-              </p>
+                <div>
+                  <h4 className="inline-block rounded-lg border-2 border-[var(--ink)] bg-[var(--mint)] px-3 py-1 font-display text-sm font-extrabold">
+                    Languages
+                  </h4>
+                  <p className="mt-3 text-base font-extrabold">{LANGUAGES.join(' · ')}</p>
+                </div>
+
+                <div className="rounded-2xl border-2 border-dashed border-[var(--ink)]/35 bg-[var(--chalk)] p-4 text-xs font-medium text-[var(--ink-muted)]">
+                  Public-safe edition — private personal details and direct contact identifiers are
+                  intentionally redacted. Email {CV_PROFILE.email} for collaborations or full CV
+                  requests.
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Stark obsidian End Credits Footer */}
-      <footer className="no-print bg-[var(--void)] py-16 text-[var(--paper)]">
-        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-8 px-6 sm:px-10 md:flex-row md:items-end md:px-14">
+      {/* Joyful Neo-Pop Wrap Footer */}
+      <footer className="no-print border-t-[3px] border-[var(--ink)] bg-[var(--ink)] py-14 text-white">
+        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 px-5 sm:px-8 md:flex-row md:items-end">
           <div>
-            <p className="font-serif-display text-5xl font-light italic text-[var(--paper)] sm:text-6xl">
-              Fin.
+            <p className="font-display text-5xl leading-none font-extrabold text-[var(--lime)] sm:text-6xl">
+              That&apos;s a wrap!
             </p>
-            <p className="mt-2 text-xs text-[var(--silver)]">
-              Ankit Yadav — Hapur, India
+            <p className="mt-2 font-hand text-2xl text-white/85">
+              made with vibes, cinema &amp; way too much coffee — Ankit Yadav
             </p>
           </div>
 
-          <nav aria-label="Social links" className="flex flex-wrap gap-x-8 gap-y-3">
+          <nav aria-label="Social links" className="flex flex-wrap gap-3">
             {SOCIALS.map((social) => (
               <a
                 key={social.label}
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-[var(--silver)] transition-colors hover:text-[var(--paper)]"
+                className="rounded-full border-2 border-white/30 bg-white/10 px-4 py-2 text-xs font-bold text-white transition-colors hover:border-[var(--lime)] hover:bg-[var(--lime)] hover:text-[var(--ink)]"
               >
                 {social.label} ({social.handle})
               </a>

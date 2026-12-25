@@ -1,85 +1,197 @@
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDownRight, Sparkles } from 'lucide-react';
 import { HERO_ART } from '../data/portfolio';
 
+const DRAGGABLE_STICKERS = [
+  { id: 'vibecoder', text: 'VIBECODER', bg: 'bg-[var(--lime)]', rotate: -8, pos: 'top-8 left-[6%]' },
+  { id: 'filmmaker', text: 'FILMMAKER', bg: 'bg-[var(--coral)] text-white', rotate: 7, pos: 'top-10 right-[8%]' },
+  { id: 'scriptwriter', text: 'SCRIPTWRITER', bg: 'bg-[var(--sun)]', rotate: -5, pos: 'bottom-16 left-[5%]' },
+  { id: 'handle', text: '@ankitd.yadav', bg: 'bg-[var(--cobalt)] text-white', rotate: 6, pos: 'bottom-14 right-[6%]' },
+];
+
+const TAPE_ITEMS = [
+  'VIBECODER',
+  'FILMMAKER',
+  'SCRIPTWRITER',
+  'MEME EDITOR',
+  'CRYSTAL VERSE',
+  'ZOMBIEVERSE',
+  'HAPUR, INDIA',
+];
+
 export function ClapperHero() {
+  const dragBoundsRef = useRef<HTMLDivElement>(null);
+  const [sparks, setSparks] = useState(0);
+  const [burstKey, setBurstKey] = useState(0);
+
+  function triggerSpark() {
+    setSparks((prev) => prev + 1);
+    setBurstKey((prev) => prev + 1);
+  }
+
   return (
-    <header
-      id="top"
-      className="no-print relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[var(--void)]"
-    >
-      {/* Full-bleed theatrical projection booth photograph with slow Ken Burns drift */}
-      <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-        <img
-          src={HERO_ART.image}
-          alt=""
-          className="hero-drift h-full w-full object-cover object-[70%_center]"
-        />
-        {/* Seamless obsidian vignette melting into left typography and next section */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(95deg, rgba(7,7,8,0.92) 0%, rgba(7,7,8,0.68) 42%, rgba(7,7,8,0.18) 76%, rgba(7,7,8,0.45) 100%)',
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(to top, rgba(7,7,8,1) 0%, rgba(7,7,8,0.52) 26%, rgba(7,7,8,0.08) 65%, rgba(7,7,8,0.58) 100%)',
-          }}
-        />
-      </div>
+    <header id="top" className="no-print dot-paper relative overflow-x-clip pt-24 pb-12 sm:pt-28">
+      <div
+        ref={dragBoundsRef}
+        className="relative mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-14 md:py-20"
+      >
+        {/* Draggable tossable stickers on desktop/tablet */}
+        <div className="hidden lg:block" aria-hidden="true">
+          {DRAGGABLE_STICKERS.map((sticker, idx) => (
+            <motion.div
+              key={sticker.id}
+              drag
+              dragConstraints={dragBoundsRef}
+              dragElastic={0.18}
+              whileDrag={{ scale: 1.12, rotate: 0, zIndex: 40 }}
+              whileHover={{ scale: 1.07 }}
+              initial={{ opacity: 0, scale: 0.7, rotate: sticker.rotate * 1.8 }}
+              animate={{ opacity: 1, scale: 1, rotate: sticker.rotate }}
+              transition={{ type: 'spring', stiffness: 320, damping: 20, delay: 0.1 + idx * 0.06 }}
+              className={`pop-shadow-sm absolute z-20 cursor-grab select-none rounded-full border-[3px] border-[var(--ink)] px-5 py-2 font-display text-sm font-extrabold tracking-wide active:cursor-grabbing ${sticker.bg} ${sticker.pos}`}
+            >
+              {sticker.text}
+            </motion.div>
+          ))}
+        </div>
 
-      {/* Bottom-aligned monumental auteur title sequence */}
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pt-32 pb-12 sm:px-10 md:px-14 md:pb-16 lg:pb-20">
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="font-serif-display text-[clamp(4.2rem,12.5vw,10.8rem)] leading-[0.86] font-light tracking-[-0.025em] text-[var(--paper)]"
-        >
-          Ankit{' '}
-          <span className="italic font-normal text-[var(--paper)]">Yadav</span>
-        </motion.h1>
+        {/* Centerpiece bold Neo-Pop hero layout */}
+        <div className="relative z-10 mx-auto max-w-4xl text-center">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border-2 border-[var(--ink)] bg-[var(--sun)] px-4 py-1.5 font-hand text-xl font-bold text-[var(--ink)] pop-shadow-sm -rotate-2">
+            <span>hey internet! grab &amp; toss the stickers</span>
+            <Sparkles className="h-4 w-4" aria-hidden="true" />
+          </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 flex flex-col justify-between gap-8 border-t border-[var(--hairline)] pt-6 md:flex-row md:items-end"
-        >
-          <p className="max-w-[54ch] text-base leading-relaxed font-light text-[var(--paper)]/85 sm:text-lg">
-            Aspiring filmmaker and scriptwriter co-creating{' '}
-            <em className="font-serif-display text-xl italic text-[var(--paper)]">
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="font-display text-[clamp(3.6rem,11vw,8.4rem)] leading-[0.9] font-extrabold tracking-[-0.035em] text-[var(--ink)]"
+          >
+            I&apos;m{' '}
+            <span className="inline-block -rotate-2 rounded-2xl border-[3.5px] border-[var(--ink)] bg-[var(--lime)] px-4 py-0.5 pop-shadow sm:px-6">
+              Ankit
+            </span>{' '}
+            Yadav
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+            className="mx-auto mt-7 max-w-[58ch] text-base leading-relaxed font-medium text-[var(--ink-muted)] sm:text-xl"
+          >
+            Aspiring filmmaker, scriptwriter co-creating{' '}
+            <span className="rounded-md bg-[var(--sun)]/75 px-1.5 font-bold text-[var(--ink)]">
               Crystal Verse
-            </em>{' '}
-            and{' '}
-            <em className="font-serif-display text-xl italic text-[var(--paper)]">
+            </span>{' '}
+            &amp;{' '}
+            <span className="rounded-md bg-[var(--coral)]/25 px-1.5 font-bold text-[var(--ink)]">
               Zombieverse
-            </em>
-            . Vibecoder shipping web and Android apps, meme editor at{' '}
-            <span className="text-[var(--paper)]">@ankitd.yadav</span>, and Civil Engineering
-            student in Hapur, India.
-          </p>
+            </span>
+            , vibecoder shipping web &amp; Android apps, meme editor at{' '}
+            <strong className="text-[var(--ink)]">@ankitd.yadav</strong>, and Civil Eng student in
+            Hapur.
+          </motion.p>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-7">
+          {/* Playful CTA row + interactive spark counter */}
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <a
               href="#screening-room"
-              className="group inline-flex items-center gap-2 border-b border-[var(--paper)] pb-1.5 text-sm font-medium text-[var(--paper)] transition-colors hover:border-[var(--crimson)] hover:text-[#F48A81]"
+              className="pop-btn inline-flex items-center gap-2 rounded-full border-[3px] border-[var(--ink)] bg-[var(--cobalt)] px-7 py-3.5 text-sm font-bold text-white sm:text-base"
             >
-              <span>Selected Works</span>
+              <span>See My Stuff</span>
+              <ArrowDownRight className="h-5 w-5" aria-hidden="true" />
             </a>
+
             <a
               href="#end-credits"
-              className="inline-flex items-center gap-1.5 text-sm font-normal text-[var(--silver)] transition-colors hover:text-[var(--paper)]"
+              className="pop-btn inline-flex items-center gap-2 rounded-full border-[3px] border-[var(--ink)] bg-[var(--chalk)] px-6 py-3.5 text-sm font-bold text-[var(--ink)] sm:text-base"
             >
-              <span>Curriculum Vitae</span>
-              <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Read My CV</span>
             </a>
+
+            <button
+              type="button"
+              onClick={triggerSpark}
+              className="pop-btn relative inline-flex cursor-pointer items-center gap-2 rounded-full border-[3px] border-[var(--ink)] bg-[var(--coral)] px-5 py-3.5 text-sm font-bold text-white"
+            >
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              <span>{sparks === 0 ? 'Vibe Check' : `Vibe +${sparks}`}</span>
+              {burstKey > 0 && (
+                <motion.span
+                  key={burstKey}
+                  aria-hidden="true"
+                  initial={{ scale: 0.7, opacity: 1 }}
+                  animate={{ scale: 2.1, opacity: 0 }}
+                  transition={{ duration: 0.55 }}
+                  className="pointer-events-none absolute inset-0 rounded-full border-2 border-[var(--lime)]"
+                />
+              )}
+            </button>
           </div>
-        </motion.div>
+
+          {/* Mobile non-absolute sticker pills */}
+          <div className="mt-8 flex flex-wrap justify-center gap-2 lg:hidden">
+            {DRAGGABLE_STICKERS.map((s) => (
+              <span
+                key={s.id}
+                className={`rounded-full border-2 border-[var(--ink)] px-3.5 py-1 font-display text-xs font-extrabold ${s.bg}`}
+              >
+                {s.text}
+              </span>
+            ))}
+          </div>
+
+          {/* Taped Polaroid-style cinema snapshot */}
+          <motion.div
+            initial={{ opacity: 0, y: 18, rotate: -1 }}
+            animate={{ opacity: 1, y: 0, rotate: -1.5 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="pop-shadow-lg relative mx-auto mt-12 max-w-2xl rounded-2xl border-[3px] border-[var(--ink)] bg-white p-3 sm:p-4"
+          >
+            {/* Washi tape corners */}
+            <span
+              aria-hidden="true"
+              className="absolute -top-3.5 left-8 h-6 w-24 -rotate-6 border-2 border-[var(--ink)] bg-[var(--lime)]/90"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute -top-3.5 right-8 h-6 w-24 rotate-6 border-2 border-[var(--ink)] bg-[var(--coral)]/90"
+            />
+            <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border-2 border-[var(--ink)] bg-[var(--ink)]">
+              <img
+                src={HERO_ART.image}
+                alt={HERO_ART.alt}
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="mt-3 flex items-center justify-between px-1 font-hand text-xl font-bold text-[var(--ink)]">
+              <span>late night cinema brain</span>
+              <span className="rounded-full border-2 border-[var(--ink)] bg-[var(--sun)] px-3 py-0.5 font-display text-xs font-extrabold">
+                24 FPS
+              </span>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Loud crossed marquee tape banners */}
+      <div className="relative mt-14 space-y-3 overflow-hidden py-4" aria-hidden="true">
+        <div className="-rotate-1 border-y-[3px] border-[var(--ink)] bg-[var(--lime)] py-3">
+          <div className="marquee-track items-center gap-8">
+            {[...TAPE_ITEMS, ...TAPE_ITEMS, ...TAPE_ITEMS, ...TAPE_ITEMS].map((item, idx) => (
+              <span
+                key={`a-${item}-${idx}`}
+                className="font-display flex items-center gap-8 text-2xl font-extrabold tracking-wide whitespace-nowrap text-[var(--ink)] sm:text-3xl"
+              >
+                <span>{item}</span>
+                <span className="inline-block h-3 w-3 rotate-45 bg-[var(--ink)]" />
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </header>
   );

@@ -1,57 +1,70 @@
-import { ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Music2 } from 'lucide-react';
 import { CINEPHILE_LINKS, INTERESTS } from '../data/portfolio';
 import { CopyButton } from './CopyButton';
 
+const STICKER_COLORS = [
+  'bg-[var(--lime)] text-[var(--ink)] -rotate-2',
+  'bg-[var(--sun)] text-[var(--ink)] rotate-2',
+  'bg-[var(--coral)] text-white -rotate-1',
+  'bg-[var(--mint)] text-[var(--ink)] rotate-1',
+  'bg-white text-[var(--ink)] -rotate-2',
+  'bg-[var(--grape)] text-white rotate-2',
+];
+
 export function CinephileDesk() {
+  const [selectedInterest, setSelectedInterest] = useState(0);
+  const current = INTERESTS[selectedInterest];
+
   return (
     <section
       id="cinephile-desk"
-      className="no-print bg-[var(--void)] py-24 text-[var(--paper)] md:py-36"
+      className="no-print dot-paper-cobalt border-b-[3px] border-[var(--ink)] py-20 text-white md:py-28"
     >
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 md:px-14">
-        <div className="grid gap-16 lg:grid-cols-12 lg:gap-20">
-          {/* Left: Sculptural oversized links for Letterboxd & Moctale */}
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Left: Bold Letterboxd & Moctale cards */}
           <div className="lg:col-span-6">
-            <h2 className="font-serif-display text-[clamp(3.2rem,7vw,5.6rem)] leading-[0.9] font-light tracking-[-0.02em] text-[var(--paper)]">
-              Watchlist <span className="italic">&amp;</span> Taste
+            <span className="inline-block -rotate-2 rounded-full border-2 border-[var(--ink)] bg-[var(--lime)] px-4 py-1 font-hand text-xl font-bold text-[var(--ink)] pop-shadow-sm">
+              movies, ratings &amp; vibes
+            </span>
+            <h2 className="font-display mt-3 text-[clamp(3rem,7vw,5rem)] leading-[0.92] font-extrabold tracking-[-0.03em] text-white">
+              Watchlist &amp; Taste
             </h2>
-            <p className="mt-4 max-w-[46ch] text-sm leading-relaxed font-light text-[var(--silver)] sm:text-base">
-              Movies shape how I think about framing, sound, and silence. Find my film logs on
-              Letterboxd and Moctale.
-            </p>
 
-            <div className="mt-12 divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]">
-              {CINEPHILE_LINKS.map((item) => (
-                <div key={item.platform} className="py-8">
-                  <div className="flex flex-wrap items-baseline justify-between gap-4">
-                    <h3 className="font-serif-display text-5xl leading-none font-light text-[var(--paper)] sm:text-6xl">
-                      {item.platform}
-                    </h3>
-                    <span className="text-sm text-[var(--silver)]">
-                      ID:{' '}
-                      <span className="select-all font-medium text-[var(--paper)]">
-                        {item.handle}
-                      </span>
+            <div className="mt-8 space-y-6">
+              {CINEPHILE_LINKS.map((item, idx) => (
+                <div
+                  key={item.platform}
+                  className={`pop-shadow pop-press rounded-3xl border-[3px] border-[var(--ink)] p-6 text-[var(--ink)] ${
+                    idx === 0 ? 'bg-[var(--chalk)]' : 'bg-[var(--lime)]'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-display text-4xl font-extrabold">{item.platform}</h3>
+                    <span className="rounded-full border-2 border-[var(--ink)] bg-white px-3 py-1 text-xs font-extrabold">
+                      ID: <span className="select-all">{item.handle}</span>
                     </span>
                   </div>
 
-                  <p className="mt-3 max-w-[48ch] text-sm leading-relaxed font-light text-[var(--silver)]">
+                  <p className="mt-3 text-sm leading-relaxed font-medium text-[var(--ink)]/85">
                     {item.description}
                   </p>
 
-                  <div className="mt-5 flex flex-wrap items-center gap-6">
+                  <div className="mt-5 flex flex-wrap items-center gap-3">
                     <a
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 border-b border-[var(--paper)]/40 pb-0.5 text-xs font-medium text-[var(--paper)] transition-colors hover:border-[var(--crimson)] hover:text-[#F48A81]"
+                      className="pop-btn inline-flex items-center gap-1.5 rounded-full border-2 border-[var(--ink)] bg-[var(--ink)] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[var(--coral)]"
                     >
                       <span>{item.ctaLabel}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
 
                     {item.copyableOnlyId && (
-                      <CopyButton value={item.handle} label="Copy Moctale ID" />
+                      <CopyButton value={item.handle} label="Copy Moctale ID" variant="paper" />
                     )}
                   </div>
                 </div>
@@ -59,27 +72,49 @@ export function CinephileDesk() {
             </div>
           </div>
 
-          {/* Right: Quiet poetic Music & Hobbies index */}
-          <div className="lg:col-span-6 lg:pt-16">
-            <h3 className="font-serif-display text-3xl font-light italic text-[var(--paper)] sm:text-4xl">
-              Music, Craft &amp; Off-Clock Loop
-            </h3>
+          {/* Right: Interactive clickable Hobby Sticker Cloud */}
+          <div className="lg:col-span-6 lg:pt-12">
+            <div className="pop-shadow-lg rounded-3xl border-[3px] border-[var(--ink)] bg-[var(--chalk)] p-6 text-[var(--ink)] sm:p-8">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="inline-flex items-center gap-2 font-display text-3xl font-extrabold">
+                  <Music2 className="h-6 w-6 text-[var(--coral)]" aria-hidden="true" />
+                  <span>Music &amp; Hobbies</span>
+                </h3>
+                <span className="font-hand text-xl font-bold text-[var(--ink-muted)]">
+                  tap any sticker!
+                </span>
+              </div>
 
-            <ul className="mt-8 divide-y divide-[var(--hairline)] border-t border-[var(--hairline)]">
-              {INTERESTS.map((interest) => (
-                <li
-                  key={interest.label}
-                  className="grid gap-1 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6"
-                >
-                  <p className="text-base font-medium text-[var(--paper)] sm:col-span-5">
-                    {interest.label}
-                  </p>
-                  <p className="text-sm leading-relaxed font-light text-[var(--silver)] sm:col-span-7">
-                    {interest.note}
-                  </p>
-                </li>
-              ))}
-            </ul>
+              <div className="mt-6 flex flex-wrap gap-3">
+                {INTERESTS.map((interest, idx) => {
+                  const isActive = idx === selectedInterest;
+                  return (
+                    <motion.button
+                      key={interest.label}
+                      type="button"
+                      whileHover={{ scale: 1.06, rotate: 0 }}
+                      whileTap={{ scale: 0.94 }}
+                      onClick={() => setSelectedInterest(idx)}
+                      className={`pop-btn cursor-pointer rounded-full border-[2.5px] border-[var(--ink)] px-4 py-2 text-sm font-extrabold ${
+                        STICKER_COLORS[idx % STICKER_COLORS.length]
+                      } ${isActive ? 'ring-4 ring-[var(--cobalt)]/45' : ''}`}
+                    >
+                      {interest.label}
+                    </motion.button>
+                  );
+                })}
+              </div>
+
+              <motion.div
+                key={current.label}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-8 rounded-2xl border-[2.5px] border-[var(--ink)] bg-[var(--sun)] p-5 pop-shadow-sm"
+              >
+                <p className="font-display text-xl font-extrabold">{current.label}</p>
+                <p className="mt-1.5 text-sm font-medium text-[var(--ink)]/90">{current.note}</p>
+              </motion.div>
+            </div>
           </div>
         </div>
       </div>
